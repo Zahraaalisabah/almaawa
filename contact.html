@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مؤسسة المأوى للدراسات والإعلام</title>
+<link rel="icon" type="image/png" href="images/logo0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=Harmattan:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Katibeh&family=Mada:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!-- نفس ملف تنسيقات الموقع + تنسيقات هذه الصفحة -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body class="contact-page">
+
+<!-- أيقونات الصفحة (SVG Sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.8-3.6 3.2-5.2 6-5.2s5.2 1.6 6 5.2"/><path d="M16 5.5a3 3 0 0 1 0 6M18 14.8c1.7.7 2.7 2.2 3 5.2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="currentColor"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l6.5 2.5L12 20l2.5-6.5zM9.5 13L21 3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<!-- قسم الترويسة الرئيسية (Header) – مطابق لبقية الصفحات -->
+<header><div class="bar">
+  <a class="brand" href="index.html"><img src="images/logo0.png" alt="شعار مؤسسة المأوى" style="height: 48px; width: auto;">
+  <div class="t">مؤسسة المأوى<br>للدراسات والإعلام<small>Almaawa Institute<br>for Studies for Media</small></div></a>
+     <nav>
+<a href="index.html">الرئيسية</a>
+<a href="research.html">الأبحاث والدراسات</a>
+<a href="articles.html">المقالات</a>
+<a href="dossiers.html">الملفات المعرفية</a>
+<a href="archive.html">المكتبة</a>
+<a href="dialogues.html">الحوارات والفعاليات</a>
+<a href="about.html">عن المأوى</a>
+<a class="on" href="contact.html">تواصل معنا</a>
+    </nav>
+<div class="tools">
+  <!-- TikTok -->
+  <a href="https://www.tiktok.com/@almaawa_org?is_from_webapp=1&sender_device=pc" target="_blank" aria-label="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3.2 15.6a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.24-.46z" fill="currentColor"/></svg>
+  </a>
+  <!-- Telegram -->
+  <a href="https://t.me/almaawa_org" target="_blank" aria-label="Telegram">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27 0-.12.07-2.01 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.4-.27-2.08-.49-.84-.27-1.51-.42-1.45-.89.03-.25.38-.51 1.06-.78 4.15-1.81 6.92-3.01 8.31-3.61 3.96-1.72 4.78-2.02 5.31-2.03.12 0 .39.03.57.18.15.12.19.28.21.4-.01.07.01.37-.12 1.48z" fill="currentColor"/></svg>
+  </a>
+  <!-- X (Twitter) -->
+  <a href="https://x.com/almaawa_" target="_blank" aria-label="X">
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+  </a>
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/almaawa_org?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/channel/UCJwC8GQ30CjYeN6EHyrjWEw" target="_blank" aria-label="YouTube">
+    <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" fill="currentColor"/></svg>
+  </a>
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/people/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%A3%D9%88%D9%89-%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85/61586543516478/?rdid=lVzVuF47yKHeIVJP&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DHeKrpEm7%2F" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20v-7h-2.5v-3H12V9.5a3.5 3.5 0 0 1 3.5-3.5h2.5v3h-2.5a1 1 0 0 0-1 1V12h3.5l-.5 3h-3v7a10 10 0 0 0 0-20z" fill="currentColor"/></svg>
+  </a>
+</div></header>
+
+<!-- قسم الواجهة (Hero) -->
+<section class="c-hero">
+  <div class="c-art"><img src="images/c-hero.jpg" alt=""></div>
+  <div class="c-in"><div class="c-txt">
+    <h1>التواصل</h1>
+    <h2>نحن هنا دائماً للحوار وبناء المعرفة</h2>
+    <span class="c-rule"></span>
+  </div></div>
+</section>
+
+<main class="wrap">
+  
+<!-- فاصل أنيق بين التواصل ونموذج الرسالة -->
+<div class="c-section-divider" aria-hidden="true">
+  <span class="c-divider-line"></span>
+  <span class="c-divider-mark"></span>
+  <span class="c-divider-line"></span>
+</div>
+  <div class="c-grid">
+    <!-- نموذج المراسلة -->
+     
+    <section class="c-formcard" id="formcard">
+      <h2>أرسل لنا رسالة</h2>
+      <p class="c-sub">اختر نوع الرسالة لتوجيهها إلى الجهة المناسبة</p>
+      <form class="c-form" id="contactForm" novalidate>
+        <div class="c-pills" role="radiogroup" aria-label="نوع الرسالة">
+          <label class="c-pill"><input type="radio" name="type" value="general" checked><span class="c-pb"><svg class="c-ic"><use href="#i-chat"/></svg>استفسارات عامة</span></label>
+          <label class="c-pill"><input type="radio" name="type" value="research"><span class="c-pb"><svg class="c-ic"><use href="#i-search"/></svg>التواصل البحثي</span></label>
+          <label class="c-pill"><input type="radio" name="type" value="partner"><span class="c-pb"><svg class="c-ic"><use href="#i-users"/></svg>التعاون المؤسسي</span></label>
+          <label class="c-pill"><input type="radio" name="type" value="publish"><span class="c-pb"><svg class="c-ic"><use href="#i-edit"/></svg>التقديم للنشر</span></label>
+          <label class="c-pill"><input type="radio" name="type" value="media"><span class="c-pb"><svg class="c-ic"><use href="#i-cal"/></svg>الإعلام والفعاليات</span></label>
+        </div>
+        <label class="c-field"><svg class="c-ic"><use href="#i-user"/></svg><input name="name" type="text" placeholder="الاسم الكامل *" required></label>
+        <label class="c-field"><svg class="c-ic"><use href="#i-mail"/></svg><input name="email" type="email" placeholder="البريد الإلكتروني *" required></label>
+        <label class="c-field c-wide c-sel"><select name="topic" id="topic" required><option value="" disabled>اختر نوع الرسالة *</option><option value="general">استفسارات عامة</option><option value="research">التواصل البحثي</option><option value="partner">التعاون المؤسسي</option><option value="publish">التقديم للنشر</option><option value="media">الإعلام والفعاليات</option></select><svg class="c-ic"><use href="#i-chev"/></svg></label>
+        <label class="c-field c-wide c-area"><svg class="c-ic"><use href="#i-edit"/></svg><textarea name="message" rows="5" placeholder="رسالتك *" required></textarea></label>
+        <div class="c-actions c-wide"><button class="c-submit" type="submit"><svg class="c-ic big"><use href="#i-send"/></svg>إرسال الرسالة</button><span class="c-note" id="note"></span></div>
+      </form>
+    </section>
+
+    <!-- معلومات التواصل -->
+    <aside class="c-info">
+      <div class="c-leaf"><img src="images/c-leaf.jpg" alt=""></div>
+      <h2>معلومات التواصل</h2>
+      <ul class="c-list">
+        <li><span class="c-ico"><svg class="c-ic big"><use href="#i-pin"/></svg></span><div><b>العراق – بغداد</b><span>شارع الثقافة، قرب وزارة الثقافة</span></div></li>
+        <li><span class="c-ico"><svg class="c-ic big"><use href="#i-mail"/></svg></span><div><b>البريد الإلكتروني</b><a class="c-big" href="mailto:info@almaawa.org">info@almaawa.org</a></div></li>
+        <li><span class="c-ico"><svg class="c-ic big"><use href="#i-phone"/></svg></span><div><b>الهاتف</b><a class="c-big" href="tel:+9647801234567" dir="ltr">+964 780 123 4567</a></div></li>
+      </ul>
+      <div class="c-follow"><h3>تابعونا على</h3>
+
+<div class="c-follow">
+
+  <div class="c-social">
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@almaawa_org?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3.2 15.6a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.24-.46z" fill="currentColor"/></svg>
+    </a>
+
+    <!-- Telegram -->
+    <a href="https://t.me/almaawa_org" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27 0-.12.07-2.01 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.4-.27-2.08-.49-.84-.27-1.51-.42-1.45-.89.03-.25.38-.51 1.06-.78 4.15-1.81 6.92-3.01 8.31-3.61 3.96-1.72 4.78-2.02 5.31-2.03.12 0 .39.03.57.18.15.12.19.28.21.4-.01.07.01.37-.12 1.48z" fill="currentColor"/></svg>
+    </a>
+
+    <!-- X -->
+    <a href="https://x.com/almaawa_" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/almaawa_org?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/channel/UCJwC8GQ30CjYeN6EHyrjWEw" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" fill="currentColor"/></svg>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/people/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%A3%D9%88%D9%89-%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85/61586543516478/?rdid=lVzVuF47yKHeIVJP&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DHeKrpEm7%2F" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20v-7h-2.5v-3H12V9.5a3.5 3.5 0 0 1 3.5-3.5h2.5v3h-2.5a1 1 0 0 0-1 1V12h3.5l-.5 3h-3v7a10 10 0 0 0 0-20z" fill="currentColor"/></svg>
+    </a>
+
+  </div>
+</div>
+<div class="c-map" style="overflow: hidden; padding: 0;">
+  <iframe 
+    src="https://maps.google.com/maps?q=33.2956505,44.4242325&hl=ar&z=16&output=embed" 
+    width="100%" 
+    height="100%" 
+    style="border:0; display:block;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+    title="موقع مؤسسة المأوى على الخريطة">
+  </iframe>
+</div>
+</main>
+
+
+<!-- القسم الختامي الموحد - مؤسسة المأوى -->
+<section class="maawa-closing" aria-label="رسالة مؤسسة المأوى">
+  
+  <!-- الصورة في الجانب الأيسر -->
+  <div class="maawa-closing-image">
+    <img src="images/c-statue.jpg" alt="تمثال أثري يرمز إلى الذاكرة والحضارة">
+  </div>
+
+  <!-- المحتوى النصي -->
+  <div class="maawa-closing-content">
+    <span class="maawa-closing-label">مؤسسة المأوى للدراسات والإعلام</span>
+
+    <h2>المعرفة تبدأ من <span>السؤال</span></h2>
+
+    <p>
+      نؤمن بأن فهم العالم يبدأ بالحوار، وأن المعرفة تنمو
+      بتبادل الأفكار وفتح مساحات جديدة للبحث والنقاش.
+      نرحب بالباحثين والكتّاب وكل المهتمين بصناعة معرفة نقدية.
+    </p>
+
+    <div class="maawa-closing-actions">
+      <a href="mailto:info@almaawa.org" class="maawa-btn-primary">
+  تواصل معنا 
+  <span aria-hidden="true">←</span>
+</a>
+
+      <a href="about.html" class="maawa-btn-secondary">
+        اكتشف المأوى
+      </a>
+    </div>
+  </div>
+
+  <span class="maawa-closing-decoration" aria-hidden="true"></span>
+</section>
+
+
+<script src="contact.js"></script>
+</body>
+</html>

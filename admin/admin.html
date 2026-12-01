@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/logo0.png">
+  <title>لوحة إدارة المأوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- محرر النصوص المتكامل Quill -->
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+  <!-- ملف التنسيق الخارجي -->
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+</head>
+<body>
+
+  <!-- شاشة تسجيل الدخول -->
+  <section class="login-wrap" id="loginView">
+    <form class="login-card" id="loginForm">
+      <div class="brand-mark"><img src="images/logo0.png" alt="الشعار"></div>
+      <p class="eyebrow">مؤسسة المأوى للدراسات والإعلام</p>
+      <h1>تسجيل الدخول</h1>
+      <p class="muted">أهلاً بك في لوحة إدارة المنصة المعرفية</p>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      <button class="btn primary full" type="submit">دخول إلى لوحة التحكم</button>
+      <p class="notice" id="loginMessage"></p>
+    </form>
+  </section>
+
+  <!-- واجهة لوحة التحكم -->
+  <div class="app hidden" id="appView">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small"><img src="images/logo0.png" alt="الشعار"></div>
+        <div><strong>المأوى</strong><span>لوحة الإدارة</span></div>
+      </div>
+      <div class="side-label">القائمة الرئيسية</div>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> الرئيسية</button>
+      <button class="nav-item" data-view="content"><span>▤</span> المحتوى والمنشورات</button>
+      <button class="nav-item" data-view="pages"><span>▧</span> صفحات الموقع</button>
+      <button class="nav-item" data-view="messages"><span>✉</span> رسائل التواصل</button>
+      <button class="nav-item" data-view="submissions"><span>⇧</span> طلبات النشر</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> إعدادات الموقع</button>
+      <div class="side-bottom">
+        <div class="user-mini">
+          <div class="avatar"><img src="images/logo0.png" alt="مدير"></div>
+          <div><b id="userName">مدير المؤسسة</b><small id="userRole">مدير</small></div>
+        </div>
+        <button class="logout" id="logoutBtn">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">نظام إدارة المحتوى المتكامل</span><h2 id="pageTitle">الرئيسية</h2></div>
+        <div class="top-actions">
+          <button class="btn primary" id="quickAddBtn">＋ منشور جديد</button>
+          <a class="site-link" href="../index.html" target="_blank" rel="noopener">معاينة الموقع ↗</a>
+        </div>
+      </header>
+
+      <!-- 1. الرئيسية -->
+      <section class="view" id="dashboardView">
+        <div class="welcome">
+          <div><span class="welcome-kicker">مساحة العمل</span><h1>مرحباً بك في إدارة المأوى</h1><p>تحكم بشكل كامل بالأبحاث، المقالات، صفحات الموقع، والوسائط المرفوعة.</p></div>
+          <div class="welcome-symbol"><img src="images/logo0.png" alt="شعار"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>إجمالي المنشورات</span><strong id="totalCount">—</strong><small>كل أنواع المحتوى</small></article>
+          <article class="stat-card"><span>منشور ومباشر</span><strong id="publishedCount">—</strong><small>يظهر حالياً للزوار</small></article>
+          <article class="stat-card"><span>مسودات ومراجعة</span><strong id="draftCount">—</strong><small>بانتظار الاعتماد</small></article>
+          <article class="stat-card"><span>رسائل وطلبات جديدة</span><strong id="messageCount">—</strong><small>تحتاج للمتابعة</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>آخر المنشورات</h3><p>أحدث المواد المسجلة في قاعدة البيانات</p></div><button class="btn outline" data-go="content">إدارة كل المحتوى</button></div>
+          <div class="table-wrap"><table><thead><tr><th>العنوان</th><th>النوع</th><th>الحالة</th><th>آخر تحديث</th><th>إجراء</th></tr></thead><tbody id="recentRows"><tr><td colspan="5" class="empty">جارٍ تحميل البيانات…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- 2. المحتوى والمنشورات -->
+      <section class="view hidden" id="contentView">
+        <div class="section-intro"><div><h1>المحتوى والمنشورات</h1><p>إضافة وتعديل وحذف الأبحاث والمقالات والملفات المعرفية.</p></div><button class="btn primary" id="newContentBtn">＋ إضافة منشور جديد</button></div>
+        <div class="filters">
+          <input id="contentSearch" type="search" placeholder="ابحثي بعنوان المنشور أو الكاتب…">
+          <select id="typeFilter">
+            <option value="">كل الصفحات / الأنواع</option>
+            <option value="article">المقالات</option>
+            <option value="research">الأبحاث والدراسات</option>
+            <option value="dossier">الملفات المعرفية</option>
+            <option value="book">المكتبة / الأرشيف</option>
+            <option value="dialogue">الحوارات والفعاليات</option>
+          </select>
+          <select id="statusFilter">
+            <option value="">كل الحالات</option>
+            <option value="published">منشور</option>
+            <option value="draft">مسودة</option>
+            <option value="in_review">قيد المراجعة</option>
+          </select>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>الغلاف</th><th>العنوان</th><th>النوع</th><th>الكاتب</th><th>الحالة</th><th>التاريخ</th><th>الإجراءات</th></tr></thead><tbody id="contentRows"><tr><td colspan="7" class="empty">جارٍ تحميل المحتوى…</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- 3. صفحات الموقع -->
+      <section class="view hidden" id="pagesView">
+        <div class="section-intro"><div><h1>صفحات الموقع الثابتة</h1><p>تعديل نصوص صفحات (من نحن، الرؤية والرسالة، شروط النشر).</p></div></div>
+        <div class="panel">
+          <label for="pageSelect">اختاري الصفحة المراد تعديلها</label>
+          <select id="pageSelect"></select>
+          <form id="pageForm">
+            <label for="pageHeading">عنوان الصفحة الرئيسي</label>
+            <input id="pageHeading" required>
+            <label for="pageSubtitle">العنوان الفرعي / الوصف القصير</label>
+            <input id="pageSubtitle">
+            <label>محتوى الصفحة</label>
+            <div id="pageEditor" class="quill-box"></div>
+            <div class="dialog-actions"><button type="submit" class="btn primary">حفظ تعديلات الصفحة</button></div>
+          </form>
+        </div>
+      </section>
+
+   
+    
+
+      <!-- 5. رسائل التواصل -->
+      <section class="view hidden" id="messagesView">
+        <div class="section-intro"><div><h1>رسائل التواصل</h1><p>الرسائل الواردة من زوار المنصة.</p></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الموضوع</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="messageRows"><tr><td colspan="6" class="empty">جارٍ التحميل…</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- 6. طلبات النشر -->
+      <section class="view hidden" id="submissionsView">
+        <div class="section-intro"><div><h1>طلبات النشر</h1><p>المواد البحثية المرسلة من الكتّاب لهيئة التحرير.</p></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>عنوان المادة</th><th>صاحب الطلب</th><th>البريد</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="submissionRows"><tr><td colspan="6" class="empty">جارٍ التحميل…</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- 7. إعدادات الموقع -->
+      <section class="view hidden" id="settingsView">
+        <div class="section-intro"><div><h1>إعدادات الموقع العامة</h1><p>إدارة بيانات التواصل، اسم المنصة، وروابط حسابات التواصل الاجتماعي.</p></div></div>
+        <form id="settingsForm" class="panel">
+          <div class="form-grid-2">
+            <div><label for="setSiteName">اسم المؤسسة</label><input id="setSiteName"></div>
+            <div><label for="setTagline">الوصف التعريفي (Tagline)</label><input id="setTagline"></div>
+            <div><label for="setEmail">البريد الرسمي</label><input id="setEmail" type="email"></div>
+            <div><label for="setPhone">رقم الهاتف / واتساب</label><input id="setPhone"></div>
+            <div class="span-2"><label for="setAddress">العنوان</label><input id="setAddress"></div>
+            <div><label for="setFb">رابط فيسبوك</label><input id="setFb" type="url"></div>
+            <div><label for="setTw">رابط منصة X (تويتر)</label><input id="setTw" type="url"></div>
+            <div><label for="setYt">رابط يوتيوب</label><input id="setYt" type="url"></div>
+            <div><label for="setTg">رابط تيليجرام</label><input id="setTg" type="url"></div>
+          </div>
+          <div class="dialog-actions"><button type="submit" class="btn primary">حفظ إعدادات الموقع</button></div>
+        </form>
+      </section>
+
+      <p class="global-message" id="globalMessage"></p>
+    </main>
+  </div>
+
+  <!-- نافذة إضافة / تعديل منشور كامل -->
+  <dialog id="contentDialog" class="large-dialog">
+    <form id="contentForm" class="dialog-form">
+      <div class="dialog-head">
+        <div><span class="eyebrow" id="dialogKicker">منشور جديد</span><h2 id="dialogTitle">إضافة محتوى</h2></div>
+        <button type="button" class="close" id="closeDialog">×</button>
+      </div>
+      <input type="hidden" id="editItemId">
+
+      <div class="form-grid-2">
+        <div class="span-2">
+          <label for="itemTitle">عنوان المنشور *</label>
+          <input id="itemTitle" required maxlength="250" placeholder="اكتبي عنوان البحث أو المقال">
+        </div>
+        <div>
+          <label for="itemType">الصفحة   *</label>
+          <select id="itemType" required>
+            <option value="article">المقالات </option>
+            <option value="research">الأبحاث والدراسات </option>
+            <option value="dossier">الملفات المعرفية</option>
+            <option value="book">المكتبة / الأرشيف </option>
+            <option value="dialogue">الحوارات والفعاليات </option>
+          </select>
+        </div>
+        <div>
+          <label for="itemCategory">التصنيف / النوع الفرعي داخل الصفحة</label>
+          <select id="itemCategory"></select>
+        </div>
+        <div>
+  <label for="itemDossierSelect">ربط بملف معرفي (لاختيار الملف الذي ينتمي إليه المنشور)</label>
+  <select id="itemDossierSelect">
+    <option value=""> (ليس تابعاً لملف معرفي) </option>
+  </select>
+</div>
+        <div>
+          <label for="itemAuthor">اسم الكاتب أو الباحث</label>
+          <input id="itemAuthor" placeholder="د. فلان الفلاني">
+        </div>
+        <div>
+          <label for="itemReadTime">مدة القراءة</label>
+          <input id="itemReadTime" placeholder="مثال: 7 دقائق قراءة">
+        </div>
+        <div>
+          <label for="itemCoverFile">صورة الغلاف (رفع مباشر)</label>
+          <input id="itemCoverFile" type="file" accept="image/*">
+          <input id="itemCoverUrl" type="hidden">
+          <small id="coverPreviewText" class="muted"></small>
+        </div>
+<div>
+  <label for="itemPdfFile">ملف الدراسة / الكتاب (PDF اختياري)</label>
+  <input id="itemPdfFile" type="file" accept=".pdf">
+  <input id="itemPdfUrl" type="hidden">
+  <small id="pdfPreviewText" class="muted"></small>
+</div>
+
+<div>
+  <label for="itemVideoUrl">رابط الفيديو </label>
+  <input id="itemVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+</div>
+        <div class="span-2">
+          <label for="itemExcerpt">ملخص قصير (يظهر في البطاقة الرئيسية)</label>
+          <textarea id="itemExcerpt" rows="2" placeholder="نبذة مختصرة عن المادة..."></textarea>
+        </div>
+        <div class="span-2">
+          <label>نص المحتوى الكامل *</label>
+          <div id="contentEditor" class="quill-box"></div>
+        </div>
+        <div>
+          <label for="itemStatus">حالة النشر</label>
+          <select id="itemStatus">
+            <option value="published">منشور (يظهر فوراً في الموقع)</option>
+            <option value="draft">مسودة</option>
+            <option value="in_review">قيد المراجعة</option>
+          </select>
+        </div>
+        <div class="checkbox-wrap">
+          <label><input type="checkbox" id="itemFeatured"> تثبيت في الواجهة الرئيسية (محتوى مميز)</label>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn outline" id="cancelDialog">إلغاء</button>
+        <button class="btn primary" type="submit" id="saveContentBtn">حفظ ونشر المحتوى</button>
+      </div>
+      <p class="notice" id="contentFormMessage"></p>
+    </form>
+  </dialog>
+
+  <!-- نافذة عرض تفاصيل الرسالة أو طلب النشر -->
+  <dialog id="detailDialog">
+    <div class="dialog-form">
+      <div class="dialog-head">
+        <div><span class="eyebrow" id="detailKicker">تفاصيل</span><h2 id="detailTitle">—</h2></div>
+        <button type="button" class="close" id="closeDetailDialog">×</button>
+      </div>
+      <div id="detailBody" class="detail-box"></div>
+      <label for="detailStatusSelect">تحديث الحالة</label>
+      <select id="detailStatusSelect"></select>
+      <div class="dialog-actions">
+        <button type="button" class="btn outline" id="cancelDetailBtn">إغلاق</button>
+        <button type="button" class="btn primary" id="saveDetailStatusBtn">حفظ الحالة</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>

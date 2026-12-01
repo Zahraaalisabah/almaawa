@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أرشيف المنشورات – مؤسسة المأوى للدراسات والإعلام</title>
+<link rel="icon" type="image/png" href="images/logo0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=Harmattan:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Katibeh&family=Mada:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!-- نفس ملف تنسيقات الموقع + تنسيقات هذه الصفحة -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="archive.css">
+</head>
+<body class="archive-page">
+
+<!-- أيقونات الصفحة (SVG Sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<!-- قسم الترويسة الرئيسية (Header) – مطابق لبقية الصفحات -->
+<header><div class="bar">
+  <a class="brand" href="index.html"><img src="images/logo0.png" alt="شعار مؤسسة المأوى" style="height: 48px; width: auto;">
+  <div class="t">مؤسسة المأوى<br>للدراسات والإعلام</div></a>
+      <nav>
+<a href="index.html">الرئيسية</a>
+<a href="research.html">الأبحاث والدراسات</a>
+<a href="articles.html">المقالات</a>
+<a href="dossiers.html">الملفات المعرفية</a>
+<a class="on" href="archive.html">المكتبة</a>
+<a href="dialogues.html">الحوارات والفعاليات</a>
+<a href="about.html">عن المأوى</a>
+<a href="contact.html">تواصل معنا</a>
+    </nav>
+<div class="tools">
+  <!-- TikTok -->
+  <a href="https://www.tiktok.com/@almaawa_org?is_from_webapp=1&sender_device=pc" target="_blank" aria-label="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3.2 15.6a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.24-.46z" fill="currentColor"/></svg>
+  </a>
+  <!-- Telegram -->
+  <a href="https://t.me/almaawa_org" target="_blank" aria-label="Telegram">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27 0-.12.07-2.01 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.4-.27-2.08-.49-.84-.27-1.51-.42-1.45-.89.03-.25.38-.51 1.06-.78 4.15-1.81 6.92-3.01 8.31-3.61 3.96-1.72 4.78-2.02 5.31-2.03.12 0 .39.03.57.18.15.12.19.28.21.4-.01.07.01.37-.12 1.48z" fill="currentColor"/></svg>
+  </a>
+  <!-- X (Twitter) -->
+  <a href="https://x.com/almaawa_" target="_blank" aria-label="X">
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+  </a>
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/almaawa_org?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/channel/UCJwC8GQ30CjYeN6EHyrjWEw" target="_blank" aria-label="YouTube">
+    <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" fill="currentColor"/></svg>
+  </a>
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/people/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%A3%D9%88%D9%89-%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85/61586543516478/?rdid=lVzVuF47yKHeIVJP&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DHeKrpEm7%2F" target="_blank" aria-label="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20v-7h-2.5v-3H12V9.5a3.5 3.5 0 0 1 3.5-3.5h2.5v3h-2.5a1 1 0 0 0-1 1V12h3.5l-.5 3h-3v7a10 10 0 0 0 0-20z" fill="currentColor"/></svg>
+  </a>
+</div></header>
+<!-- قسم الواجهة (Hero) -->
+<section class="ar-hero">
+  <div class="ar-art"><img src="images/a-hero.jpg" alt=""></div>
+  <div class="ar-in"><div class="ar-txt">
+    <h1>أرشيف المنشورات</h1>
+    <h2>ذاكرة المأوى المعرفية .. كل ما نُشر منذ البداية</h2>
+    <span class="ar-rule"></span>
+  </div></div>
+</section>
+
+<main class="wrap">
+  <!-- أرقام الأرشيف (تُحسب تلقائياً من البيانات) -->
+  <section class="ar-stats" id="stats" aria-label="إحصاءات الأرشيف"></section>
+
+  <!-- البحث والفلاتر -->
+  <div class="ar-toolbar">
+    <form class="ar-search" id="searchForm" role="search">
+      <button class="ar-sbtn" type="submit" aria-label="بحث"><svg class="ar-ic big"><use href="#i-search"/></svg></button>
+      <input id="q" type="search" placeholder="ابحث في الأرشيف بالعنوان أو الكاتب أو الكلمة المفتاحية...">
+    </form>
+    <label class="ar-sel"><select id="type" aria-label="نوع المنشور"></select><svg class="ar-ic"><use href="#i-chev"/></svg></label>
+    <label class="ar-sel"><select id="sort" aria-label="الترتيب"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="title">حسب العنوان</option></select><svg class="ar-ic"><use href="#i-chev"/></svg></label>
+    <div class="ar-view" role="group" aria-label="طريقة العرض">
+      <button type="button" class="on" data-view="list" aria-label="عرض قائمة"><svg class="ar-ic big"><use href="#i-list"/></svg></button>
+      <button type="button" data-view="grid" aria-label="عرض شبكة"><svg class="ar-ic big"><use href="#i-grid"/></svg></button>
+    </div>
+  </div>
+
+  <!-- شريط السنوات -->
+  <div class="ar-years" id="years" role="group" aria-label="السنة"></div>
+
+  <!-- القائمة (تُرسم بالـ JavaScript) -->
+  <div id="list" class="ar-list" aria-live="polite"></div>
+  <noscript><p class="ar-empty">يحتاج الأرشيف إلى تفعيل JavaScript لعرض المنشورات.</p></noscript>
+  <p class="ar-empty" id="empty" hidden>لا توجد منشورات مطابقة للبحث.</p>
+  <div class="ar-more"><button type="button" id="more" hidden>عرض المزيد</button><span id="count"></span></div>
+</main>
+<!-- الفوتر (Footer) -->
+<footer class="site-footer">
+  <div class="ft-glass">
+
+    <div class="ft-grid">
+
+      <!-- التعريف -->
+      <div class="ft-col ft-about">
+        <a class="ft-brand" href="index.html">
+          <img src="images/logo0.png" alt="شعار مؤسسة المأوى">
+          <span>مؤسسة المأوى<br>للدراسات والإعلام</span>
+        </a>
+        <p>إنتاج معرفة نقدية مستقلة تنطلق من العراق والعالم العربي، لتفكيك الخطابات الاستعمارية والاستشراقية وفهم علاقات الإعلام والهوية والسلطة.</p>
+
+        <!-- أيقونات التواصل -->
+        <div class="ft-social">
+          <a href="https://www.instagram.com/almaawa_org" target="_blank" aria-label="Instagram" class="s-ig" data-tip="إنستغرام">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://t.me/almaawa_org" target="_blank" aria-label="Telegram" class="s-tg" data-tip="تلكرام">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27 0-.12.07-2.01 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.4-.27-2.08-.49-.84-.27-1.51-.42-1.45-.89.03-.25.38-.51 1.06-.78 4.15-1.81 6.92-3.01 8.31-3.61 3.96-1.72 4.78-2.02 5.31-2.03.12 0 .39.03.57.18.15.12.19.28.21.4-.01.07.01.37-.12 1.48z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://x.com/almaawa_" target="_blank" aria-label="X" class="s-x" data-tip="إكس">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCJwC8GQ30CjYeN6EHyrjWEw" target="_blank" aria-label="YouTube" class="s-yt" data-tip="يوتيوب">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@almaawa_org" target="_blank" aria-label="TikTok" class="s-tt" data-tip="تيك توك">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3.2 15.6a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.24-.46z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.facebook.com/people/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%A3%D9%88%D9%89-%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85/61586543516478/" target="_blank" aria-label="Facebook" class="s-fb" data-tip="فيسبوك">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20v-7h-2.5v-3H12V9.5a3.5 3.5 0 0 1 3.5-3.5h2.5v3h-2.5a1 1 0 0 0-1 1V12h3.5l-.5 3h-3v7a10 10 0 0 0 0-20z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- تصفّح الموقع -->
+      <div class="ft-col">
+        <h4>تصفّح الموقع</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن المأوى</a></li>
+          <li><a href="dialogues.html">الحوارات والفعاليات</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <!-- المحتوى المعرفي -->
+      <div class="ft-col">
+        <h4>المحتوى المعرفي</h4>
+        <ul>
+          <li><a href="research.html">الأبحاث والدراسات</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="dossiers.html">الملفات المعرفية</a></li>
+          <li><a href="archive.html">المكتبة</a></li>
+        </ul>
+      </div>
+
+      <!-- بطاقة المراسلة -->
+      <div class="ft-col ft-cta">
+        <h4>ابقَ على اطلاع</h4>
+        <p>تابع جديد الأبحاث والمقالات والفعاليات.</p>
+        <a class="ft-btn" href="contact.html">راسلنا <span>←</span></a>
+      </div>
+
+    </div>
+
+    <div class="ft-bottom">
+      <span> مؤسسة المأوى للدراسات والإعلام. جميع الحقوق محفوظة © 2026</span>
+      <a href="#top" class="ft-up" aria-label="للأعلى">↑</a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- مكتبة Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+  .ar-reader-dialog {
+    width: min(760px, 92vw);
+    max-height: 88vh;
+    border: 1px solid rgba(31, 41, 34, 0.16);
+    border-radius: 18px;
+    padding: 0;
+    margin: auto;
+    background: #fbf9f3;
+    color: #1f2922;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    overflow: auto;
+  }
+  .ar-reader-dialog::backdrop {
+    background: rgba(15, 22, 18, 0.62);
+    backdrop-filter: blur(4px);
+  }
+  .ar-reader-box {
+    position: relative;
+    padding: 28px 24px 24px;
+  }
+  .ar-reader-close {
+    position: sticky;
+    top: 0;
+    float: left;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(31, 41, 34, 0.16);
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1f2922;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ar-reader-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin: 10px 0 18px;
+  }
+  .ar-reader-cover img {
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .ar-reader-body {
+    line-height: 1.9;
+    font-size: 1.02rem;
+  }
+  .ar-reader-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .ar-reader-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #1f2922;
+    color: #fbf9f3;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+</style>
+
+<dialog id="archiveReaderDialog" class="ar-reader-dialog">
+  <div class="ar-reader-box">
+    <button type="button" id="closeArchiveReader" class="ar-reader-close" aria-label="إغلاق">×</button>
+    <span id="arReaderType" class="ar-tag"></span>
+    <h2 id="arReaderTitle"></h2>
+    <div id="arReaderInfo" class="ar-reader-info"></div>
+    <div id="arReaderCoverWrap" class="ar-reader-cover"></div>
+    <div id="arReaderBody" class="ar-reader-body"></div>
+    <div id="arReaderLinksWrap" class="ar-reader-links"></div>
+  </div>
+</dialog>
+
+<!-- JavaScript الخاص بالأرشيف -->
+<script src="archive.js"></script>
+</body>
+</html>
