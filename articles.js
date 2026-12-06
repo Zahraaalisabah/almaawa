@@ -1,9 +1,7 @@
-// ===== التصفية بالتصنيفات + البحث =====
+// ===== البحث في المقالات =====
 (function () {
-  var chips = [].slice.call(document.querySelectorAll('.a-chip')),
-      q = document.getElementById('q'),
-      empty = document.getElementById('empty'),
-      cur = 'all';
+  var q = document.getElementById('q'),
+      empty = document.getElementById('empty');
 
   function getCards() {
     return [].slice.call(document.querySelectorAll('.a-card'));
@@ -11,26 +9,17 @@
 
   window.runArticlesFilter = function run() {
     var cards = getCards();
-    var term = q ? q.value.trim() : '';
+    var term = q ? q.value.trim().toLowerCase() : '';
     var n = 0;
 
     cards.forEach(function (c) {
-      var ok = (cur === 'all' || c.dataset.cat === cur) && (!term || c.textContent.indexOf(term) > -1);
+      var ok = !term || c.textContent.toLowerCase().indexOf(term) > -1;
       c.hidden = !ok;
       if (ok) n++;
     });
 
     if (empty) empty.hidden = n > 0;
   };
-
-  chips.forEach(function (t) {
-    t.addEventListener('click', function () {
-      chips.forEach(function (x) { x.classList.remove('on'); });
-      t.classList.add('on');
-      cur = t.dataset.f || 'all';
-      window.runArticlesFilter();
-    });
-  });
 
   if (q) q.addEventListener('input', window.runArticlesFilter);
 
@@ -140,27 +129,17 @@ function formatCustomReadTime(rawVal, fallbackPlainText) {
   return cleaned;
 }
 
-function getCategoryIconId(cat) {
-  var map = {
-    "مقالات فكرية": "#i-bulb",
-    "تحليلات ثقافية": "#i-chart",
-    "قراءات في الكتب": "#i-book",
-    "مقالات نقدية": "#i-chat",
-    "مقالات رأي": "#i-pen"
-  };
-  return map[cat] || "#i-bulb";
-}
-
 function openArticleReader(dataObj) {
   var dialog = document.getElementById("articleReaderDialog");
   if (!dialog) return;
 
-  document.getElementById("readerMetaTop").innerHTML =
-    `<span class="a-tag" style="position:static;display:inline-flex;">${escapeText(dataObj.category || "مقالات فكرية")}</span>`;
+  var metaTop = document.getElementById("readerMetaTop");
+  if (metaTop) metaTop.innerHTML = "";
+
   document.getElementById("readerTitle").textContent = dataObj.title || "";
   document.getElementById("readerInfo").innerHTML =
     `<span>الكاتب: ${escapeText(dataObj.author || "هيئة التحرير")}</span>` +
-    `<span>التاريخ: ${escapeText(dataObj.dateText || "")}</span>` +
+    (dataObj.dateText ? `<span>التاريخ: ${escapeText(dataObj.dateText)}</span>` : "") +
     (dataObj.readTime ? `<span>${escapeText(dataObj.readTime)}</span>` : "");
 
   var coverWrap = document.getElementById("readerCoverWrap");
@@ -202,12 +181,12 @@ document.addEventListener("click", function (e) {
     var titleEl = card.querySelector("h3");
     var imgEl = card.querySelector("img");
     var pEl = card.querySelector("p");
+    var infoSpans = card.querySelectorAll(".a-row span");
     openArticleReader({
       title: titleEl ? titleEl.textContent.trim() : "مقال",
-      category: card.dataset.cat || "مقالات فكرية",
-      author: "هيئة التحرير",
-      dateText: "",
-      readTime: "",
+      author: infoSpans[0] ? infoSpans[0].textContent.trim() : "هيئة التحرير",
+      dateText: infoSpans[1] ? infoSpans[1].textContent.trim() : "",
+      readTime: infoSpans[2] ? infoSpans[2].textContent.trim() : "",
       cover: imgEl ? imgEl.getAttribute("src") : "",
       excerpt: pEl ? pEl.textContent.trim() : "",
       bodyHtml: pEl ? `<p>${escapeText(pEl.textContent.trim())}</p>` : ""
@@ -242,8 +221,6 @@ async function fetchArticles() {
     var meta = post.meta || {};
     var cover = meta.cover_image || post.cover_image || "images/a-fikri.jpg";
     var author = meta.author || post.author || "هيئة التحرير";
-    var category = meta.category || meta.sub_category || "مقالات فكرية";
-    var iconId = getCategoryIconId(category);
     var dateText = meta.date_label || formatArabicDate(post.publish_at || post.created_at);
     var rawBody = meta.content || post.content || "";
     var excerpt = meta.excerpt || post.excerpt || stripHtml(rawBody).slice(0, 140);
@@ -253,7 +230,6 @@ async function fetchArticles() {
 
     window._loadedArticlesMap[String(post.id)] = {
       title: post.title,
-      category: category,
       author: author,
       dateText: dateText,
       readTime: readTime,
@@ -263,10 +239,9 @@ async function fetchArticles() {
     };
 
     return `
-      <article class="a-card" data-cat="${escapeText(category)}" data-post-id="${escapeText(post.id)}">
+      <article class="a-card" data-post-id="${escapeText(post.id)}">
         <div class="a-thumb">
           <img src="${escapeText(cover)}" alt="${escapeText(post.title)}">
-          <span class="a-tag"><svg class="a-ic"><use href="${iconId}"/></svg>${escapeText(category)}</span>
         </div>
         <div class="a-body">
           <h3><a href="#article-${escapeText(post.id)}">${escapeText(post.title)}</a></h3>

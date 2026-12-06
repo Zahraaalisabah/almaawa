@@ -339,25 +339,21 @@ const ARCHIVE_MONTHS = [
     });
   }
 
-  function renderStats() {
+function renderStats() {
     const types = new Set(DATA.map(item => item.type));
 
-    const years = [
-      ...new Set(
-        DATA
-          .filter(item => item.year)
-          .map(item => item.year)
-      )
-    ].sort((a, b) => a - b);
+    const maxYear = DATA
+      .filter(item => item.year)
+      .reduce((max, item) => Math.max(max, item.year), 2025);
 
     const latest = DATA
       .filter(item => item.year)
       .slice()
       .sort((a, b) => b.date - a.date)[0];
 
-    const yearRange = years.length
-      ? arabicNumbers(years[0]) + ' – ' + arabicNumbers(years[years.length - 1])
-      : '—';
+    const startYear = 2025;
+    const endYear = Math.max(startYear, maxYear);
+    const yearRange = arabicNumbers(startYear) + ' – ' + arabicNumbers(endYear);
 
     const lastDate = latest ? formatDate(latest.date) : null;
     const lastAddition = lastDate ? lastDate.day + ' ' + lastDate.month : '—';

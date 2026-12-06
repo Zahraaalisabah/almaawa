@@ -16,8 +16,8 @@ button{font-family:inherit}
 .e-hero h2{font-size:clamp(15px,1.7vw,20px);font-weight:500;color:var(--dark);margin-bottom:18px}
 .e-rule{display:block;width:70px;height:2px;background:var(--brown)}
 
-/* ===== التبويبات ===== */
-.e-tabs{display:grid;grid-template-columns:2fr 1.5fr 1.4fr 2.2fr 2.6fr;gap:14px;padding:22px 0 20px}
+/* ===== التبويبات (كل المحتوى / شاهد / نشاطات المؤسسة) ===== */
+.e-tabs{display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px;padding:22px 0 20px}
 .e-tab{height:42px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--soft-bg);border:1px solid var(--beige,#D8D2C3);border-radius:8px;font-size:14px;font-weight:700;color:var(--black);cursor:pointer;box-shadow:0 2px 6px rgba(30,31,28,.08);transition:.3s}
 .e-tab .e-ic{color:var(--dark)}
 .e-tab:hover{background:var(--light-green)}
@@ -81,7 +81,7 @@ button{font-family:inherit}
 .e-card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(30,31,28,.15)}
 .e-card[hidden]{display:none}
 .e-thumb{position:relative}
-.e-thumb img{width:100%;height:110px;object-fit:cover}
+.e-thumb img{width:100%;height:145px;object-fit:cover}
 .e-tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--bg);color:var(--black);font-size:12.5px;font-weight:700;padding:4px 16px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .e-body{padding:16px 20px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
 .e-card h3{font-size:16px;line-height:1.55;font-weight:800;color:var(--black)}
@@ -100,7 +100,7 @@ button{font-family:inherit}
   .e-art{width:100%;opacity:.5}.e-txt{width:100%}
 }
 @media (max-width:640px){
-  .e-tabs{grid-template-columns:repeat(2,1fr)}
+  .e-tabs{grid-template-columns:1fr}
   .e-grid{grid-template-columns:1fr}
   .e-in{padding-inline:18px}
   .e-feature{flex-direction:column-reverse;min-height:0}
@@ -109,9 +109,7 @@ button{font-family:inherit}
   .e-ftxt{flex:none;padding:20px}
 }
 
-
 /* ===== الهيدر الزجاجي عند التمرير ===== */
-
 header.scrolled {
   background: rgba(242, 240, 232, 0.82) !important;
   backdrop-filter: blur(16px) saturate(145%) !important;
@@ -137,8 +135,6 @@ header.scrolled .tools a {
   color: var(--dark-green) !important;
 }
 
-
-
 /* ===== فاصل صغير بين الهيرو وباقي الصفحة ===== */
 .e-divider{
   display:flex;align-items:center;justify-content:center;
@@ -157,19 +153,17 @@ header.scrolled .tools a {
   transform:rotate(45deg);
   background:var(--olive);
   box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--earth);
+  position:relative;
+  top:-4px;
 }
 
-.e-divider i{
-  position:relative;
-  top:-4px;     /* ارفعيه أكثر بزيادة الرقم (-6px, -8px)، أو أنزليه بتقليله */
-}
 /* ==========================================
    الفوتر الزجاجي (Glass Footer)
    ========================================== */
 .site-footer{
   position:relative;
-  margin:0;                       /* حذفنا الفراغ اللي فوق */
-  width:100vw;                    /* عرض كامل */
+  margin:0;
+  width:100vw;
   margin-top:30px;
   margin-inline:calc(50% - 50vw);
   padding:60px 20px 24px;

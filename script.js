@@ -48,3 +48,4 @@ async function fetchArticles() {
 }
 
 window.addEventListener("DOMContentLoaded", fetchArticles);
+

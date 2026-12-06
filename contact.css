@@ -147,57 +147,6 @@ button,input,select,textarea{font-family:inherit}
   transform: scale(1.045);
 }
 
-/* المحتوى */
-
-.maawa-closing-content {
-  position: relative;
-  z-index: 2;
-  direction: rtl;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 42px 45px 42px 55px;
-  text-align: right;
-}
-
-.maawa-closing-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 17px;
-  color: var(--gold, #c9a56a);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .5px;
-}
-
-.maawa-closing-label::before {
-  content: "";
-  width: 27px;
-  height: 1px;
-  background: currentColor;
-}
-
-.maawa-closing-content h2 {
-  margin: 0 0 15px;
-  color: #f2f0e8;
-  font-size: clamp(25px, 3vw, 34px);
-  line-height: 1.5;
-  font-weight: 700;
-}
-
-.maawa-closing-content h2 span {
-  color: var(--gold, #c9a56a);
-}
-
-.maawa-closing-content p {
-  max-width: 490px;
-  margin: 0;
-  color: rgba(242, 240, 232, .76);
-  font-size: 14px;
-  line-height: 2.1;
-}
 
 /* الأزرار */
 

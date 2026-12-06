@@ -214,7 +214,6 @@ nav a.on {
 .pc .m{font-size:11px;color:var(--muted)}
 .pc .r{display:block;font-size:12px;margin-top:12px;font-weight:600;color:var(--dark-green)}
 .pc .r:hover{color:var(--olive)}
-.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
 .dos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .dos a{background:var(--card);border-radius:4px;overflow:hidden;border:1px solid var(--beige,#D8D2C3);transition:.3s}
 .dos a:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(30,31,28,.08)}
@@ -234,143 +233,205 @@ nav a.on {
 .evc p{font-size:12px;color:var(--muted);margin:8px 0}
 .evc .reg{display:inline-block;background:var(--soft-bg);padding:2px 18px;border-radius:4px;font-size:12px;border:1px solid var(--line);color:var(--dark)}
 .evc .reg:hover{background:var(--olive);color:var(--bg)}
-.soc{background:var(--card);border-radius:6px;display:flex;overflow:hidden;box-shadow:0 4px 14px rgba(30,31,28,.07)}
-.soc img{width:44%;object-fit:cover;filter:sepia(.2)}
-.soc .b{padding:22px 20px;flex:1}
-.soc h2{font-size:22px;margin-bottom:10px;color:var(--black)}
-.soc p{font-size:13px;color:var(--muted);margin-bottom:18px}
 
-/* ضبط شبكة العرض: ملفات وقضايا على اليمين وكارت المؤسسة على اليسار */
-.g2 {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr; /* قسم الملفات يميناً والكارت يساراً */
-  gap: 24px;
-  align-items: stretch;
+
+/* ==========================================
+   قسم أخبار المؤسسة المتحرك (News Marquee)
+   ========================================== */
+.almaawa-news-sec .news-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* تنسيقات كارت "من المؤسسة إلى المجتمع" (الصورة يسار والنص يمين داخل الكارت) */
-.soc-card {
-  background: var(--card);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: row-reverse; /* لضمان وجود الصورة على اليسار والنص على اليمين داخل الكارت في اتجاه RTL */
-  overflow: hidden;
+.almaawa-news-sec .news-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
   border: 1px solid var(--line);
-  box-shadow: 0 4px 14px rgba(30, 31, 28, 0.05);
-  height: 100%;
-}
-
-.soc-card .content-box {
-  flex: 1;
-  padding: 28px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: right;
-}
-
-.soc-card h2 {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--black);
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-
-.soc-card p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.soc-card .card-btn {
-  background: var(--black);
-  color: var(--bg);
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-size: 13px;
+  background: var(--card);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  width: fit-content;
-  transition: 0.3s ease;
+  justify-content: center;
+  transition: 0.25s ease;
 }
 
-.soc-card .card-btn:hover {
-  background: var(--olive);
+.almaawa-news-sec .news-nav-btn:hover {
+  background: var(--dark-green);
+  border-color: var(--dark-green);
+  color: var(--bg);
+  transform: translateY(-1px);
 }
 
-.soc-card .img-box {
-  width: 45%;
+.news-marquee-wrap {
   position: relative;
+  overflow: hidden;
+  padding: 6px 2px 14px;
+  /* تلاشي ناعم على الأطراف لإبراز الحركة */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3.5%,
+    #000 96.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3.5%,
+    #000 96.5%,
+    transparent 100%
+  );
 }
 
-.soc-card .img-box img {
+.news-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  will-change: transform;
+  animation: almaawa-news-slide 34s linear infinite;
+}
+
+/* إيقاف الحركة تلقائياً عند الوقوف بالماوس أو التركيز */
+.news-marquee-wrap:hover .news-track,
+.news-marquee-wrap:focus-within .news-track,
+.news-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes almaawa-news-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* في RTL الحركة للجهة المعاكسة لتبدو طبيعية ومنسجمة مع القراءة */
+    transform: translateX(50%);
+  }
+}
+
+.news-card {
+  width: 285px;
+  flex: 0 0 285px;
+  background: var(--card);
+  border: 1px solid var(--beige, #D8D2C3);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(30, 31, 28, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--olive);
+  box-shadow: 0 12px 24px rgba(30, 31, 28, 0.11);
+}
+
+.news-thumb {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background: var(--soft-bg);
+}
+
+.news-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.25) contrast(1.05);
+  transition: transform 0.45s ease;
 }
 
-/* تنسيقات شبكة كروت ملفات وقضايا */
-.dos {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+.news-card:hover .news-thumb img {
+  transform: scale(1.05);
 }
 
-.dos a {
-  background: var(--card);
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  transition: .3s;
-}
-
-.dos a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(30,31,28,.08);
-}
-
-.dos img {
-  width: 100%;
-  aspect-ratio: 1 / 0.85;
-  object-fit: cover;
-  filter: sepia(0.2);
-}
-
-.dos span {
-  display: block;
-  padding: 10px 8px;
-  font-size: 12px;
+.news-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  background: var(--dark-green);
+  color: var(--bg);
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1.4;
-  color: var(--black);
-  text-align: center;
+  padding: 2px 11px;
+  border-radius: 3px;
 }
 
-/* التجاوب مع الشاشات الصغيرة */
-@media (max-width: 992px) {
-  .g2 {
-    grid-template-columns: 1fr;
-  }
-  .dos {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.news-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.news-body h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+
+.news-body p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-link {
+  margin-top: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dark-green);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.news-link:hover {
+  color: var(--olive);
 }
 
 @media (max-width: 576px) {
-  .soc-card {
-    flex-direction: column-reverse;
+  .news-card {
+    width: 250px;
+    flex: 0 0 250px;
   }
-  .soc-card .img-box {
-    width: 100%;
-    height: 200px;
+  .news-thumb {
+    height: 135px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .news-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .news-card {
+    flex: 1 1 250px;
+  }
+}
 /* قسم تنسيقات الشاشات المتجاوبة (Responsive Media Queries CSS) */
 @media (max-width:860px){
   header .bar{flex-wrap:wrap;gap:12px}
@@ -523,7 +584,7 @@ header.scrolled .tools a:hover {
   object-fit:cover;
 object-position: 10% bottom; /* تم تعديل موضع الفيديو داخلياً ليتجه أكثر لليمين (كانت left bottom) */  
 mix-blend-mode:screen;
-  opacity:.95;                              /* كان .55: أهم تغيير للكثافة */
+  opacity:0.55;                              /* كان .55: أهم تغيير للكثافة */
   filter:    sepia(.38)
     saturate(.75)
     hue-rotate(350deg)
@@ -799,3 +860,98 @@ main.wrap{
   .ft-grid{grid-template-columns:1fr}
   .ft-bottom{flex-direction:column;text-align:center}
 }
+
+/* حركة اهتزاز يمين ويسار وكأنها تطلع من الشاشة */
+.hero .txt h1 .almaawa-pop-shake {
+  display: inline-block;
+  color: var(--black);
+  transform-origin: center center;
+  animation: almaawa-screen-pop 3.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  will-change: transform, text-shadow;
+}
+
+@keyframes almaawa-screen-pop {
+  0%, 62%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    text-shadow: none;
+  }
+  65% {
+    transform: translate3d(14, -14px, 0) scale(1.06);
+    text-shadow:
+      -4px 2px 0 rgba(126, 138, 106, 0.35),
+      0 0 18px rgba(255, 255, 255, 0.95);
+  }
+  68% {
+    transform: translate3d(-10px, -2px, 0) scale(1.07);
+    text-shadow:
+      4px 2px 0 rgba(156, 122, 91, 0.35),
+      0 0 20px rgba(255, 255, 255, 0.95);
+  }
+  71% {
+    transform: translate3d(8px, -1px, 0) scale(1.06);
+    text-shadow:
+      -3px 1px 0 rgba(126, 138, 106, 0.3),
+      0 0 16px rgba(255, 255, 255, 0.9);
+  }
+  74% {
+    transform: translate3d(-7px, -1px, 0) scale(1.05);
+    text-shadow:
+      3px 1px 0 rgba(156, 122, 91, 0.3),
+      0 0 14px rgba(255, 255, 255, 0.85);
+  }
+  77% {
+    transform: translate3d(4px, 0, 0) scale(1.02);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .txt h1 .almaawa-pop-shake {
+    animation: none !important;
+    transform: none !important;
+    text-shadow: none !important;
+  }
+}
+
+/* انبثاق حاد كأن النص يخرج من الشاشة */
+.hero .txt h1 .almaawa-burst-out {
+  display: inline-block;
+  color: var(--black);
+  transform-origin: center center;
+  animation: almaawa-pop-forward 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, text-shadow, letter-spacing;
+}
+
+@keyframes almaawa-pop-forward {
+  0%, 64%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    letter-spacing: 0px;
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  70% {
+    transform: translate3d(0, -6px, 0) scale(1.16);
+    letter-spacing: 1px;
+    text-shadow:
+      0 10px 22px rgba(30, 31, 28, 0.28),
+      0 20px 38px rgba(126, 138, 106, 0.38),
+      0 0 18px rgba(255, 255, 255, 0.95);
+  }
+  76% {
+    transform: translate3d(0, -3px, 0) scale(1.08);
+    letter-spacing: 0.4px;
+    text-shadow:
+      0 5px 12px rgba(30, 31, 28, 0.16),
+      0 0 12px rgba(255, 255, 255, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .txt h1 .almaawa-burst-out {
+    animation: none !important;
+    transform: none !important;
+    letter-spacing: normal !important;
+    text-shadow: none !important;
+  }
+}
+

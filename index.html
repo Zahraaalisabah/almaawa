@@ -12,19 +12,34 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="almaawa-vflash" x="-25%" y="-40%" width="150%" height="190%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0 9" result="vblur" />
+      <feComponentTransfer in="vblur" result="glow">
+        <feFuncA type="linear" slope="1.45" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
 <!-- قسم الترويسة الرئيسية (Header) -->
 <header><div class="bar">
   <a class="brand" href="#"><img src="images/logo0.png" alt="شعار مؤسسة المأوى" style="height: 48px; width: auto;">
   <div class="t">مؤسسة المأوى<br>للدراسات والإعلام</div></a>
  <nav>
-      <a class="on" href="index.html">الرئيسية</a>
-      <a href="research.html">الأبحاث والدراسات</a>
-      <a href="articles.html">المقالات</a>
-      <a href="dossiers.html">الملفات المعرفية</a>
-      <a href="archive.html">المكتبة</a>
-      <a href="dialogues.html">الحوارات والفعاليات</a>
-      <a href="about.html">عن المأوى</a>
-      <a href="contact.html">تواصل معنا</a>
+<a class="on" href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="news.html">اخبار المؤسسة</a>
+<a href="articles.html">المقالات</a>
+<a href="dialogues.html">نشاطات</a>
+<a href="dialogues.html">الاصدارات</a>
+<a href="archive.html">الارشيف</a>
+<a href="contact.html">تواصل معنا</a>
     </nav>
 <div class="tools">
   <!-- TikTok -->
@@ -63,11 +78,11 @@
 </div>
 
   <div class="in"><div class="txt">
-  <h1>
-    مؤسسة المأوى للدراسات
-    <br>
-    والإعلام
-  </h1>
+<h1>
+  <span class="almaawa-pop-shake">مؤسسة المأوى</span>
+  <br>
+  للدراسات والإعلام
+</h1>
 
   <p>
     إنتاج معرفة نقدية مستقلة تنطلق من العراق والعالم العربي،
@@ -78,7 +93,7 @@
   </p>
 
   <div class="btns">
-    <a class="btn fill" href="research.html">استكشف المعرفة ←</a>
+    <a class="btn fill" href="archive.html">استكشف المعرفة ←</a>
     <a class="btn line" href="dialogues.html">فعاليات المأوى </a>
   </div>
 </div></div>
@@ -102,41 +117,161 @@
 </section>
 
 
-<!-- قسم الملفات والقضايا وكارت من المؤسسة إلى المجتمع -->
-<section class="sec">
-  <div class="g2">
-    <!-- الجزء الأول: ملفات وقضايا (على اليمين) -->
-    <div>
-      <div class="sh">
-        <h2>ملفات وقضايا</h2>
-        <span class="ln"></span>
-        <a class="all" href="#"></a>
-      </div>
-      <div class="dos">
-        <a href="#"><img src="images/d1.jpg" alt=""><span>الاستعمار الثقافي وإنتاج الهوية</span></a>
-        <a href="#"><img src="images/d2.jpg" alt=""><span>تمثيل العراق في الخطابات الغربية</span></a>
-        <a href="#"><img src="images/d3.jpg" alt=""><span>المعرفة والسلطة</span></a>
-        <a href="#"><img src="images/d4.jpg" alt=""><span>الاستعمار والذاكرة التاريخية</span></a>
-      </div>
+<!-- قسم أخبار المؤسسة المتحرك -->
+<section class="sec almaawa-news-sec" aria-label="أخبار المؤسسة">
+  <div class="sh">
+    <span class="ico">✦</span>
+    <h2>أخبار المؤسسة</h2>
+    <span class="ln"></span>
+    <div class="news-controls">
+      <button type="button" class="news-nav-btn" id="newsPrevBtn" aria-label="الخبر السابق">→</button>
+      <button type="button" class="news-nav-btn" id="newsNextBtn" aria-label="الخبر التالي">←</button>
+      <a class="all" href="archive.html">← عرض الكل</a>
     </div>
+  </div>
 
-    <!-- الجزء الثاني: كارت "من المؤسسة إلى المجتمع" (على اليسار: النص يمين والصورة يسار داخل الكارت) -->
-    <article class="soc-card">
-      <div class="content-box">
-        <div>
-          <h2>من المؤسسة إلى المجتمع</h2>
-          <p>ندوات، حوارات، ومشاريع بحثية تهدف إلى بناء حوار معرفي نقدي في المجتمع العراقي.</p>
+  <div class="news-marquee-wrap" id="newsMarquee">
+    <div class="news-track" id="newsTrack">
+      <!-- المجموعة الأولى من الأخبار -->
+      <article class="news-card">
+        <div class="news-thumb">
+          <span class="news-badge">إصدارات</span>
+          <img src="images/d1.jpg" alt="إطلاق ملف الاستعمار الثقافي وإنتاج الهوية">
         </div>
-        <a href="dialogues.html" class="card-btn">معرفة المزيد ←</a>
-      </div>
-      <div class="img-box">
-        <img src="images/c2.png" alt="من المؤسسة إلى المجتمع">
-      </div>
-    </article>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>5 ديسمبر 2026</span>
+            <span>•</span>
+            <span>بغداد</span>
+          </div>
+          <h3>إطلاق ملف بحثي جديد حول الاستعمار الثقافي وتحولات الهوية</h3>
+          <p>تعلن مؤسسة المأوى عن فتح باب المساهمة البحثية ضمن ملفها الجديد الذي يناقش الذاكرة والخطاب المعاصر.</p>
+          <a href="#" class="news-link">اقرأ الخبر ←</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-thumb">
+          <span class="news-badge">ندوات</span>
+          <img src="images/d2.jpg" alt="جلسة حوارية حول تمثيل العراق">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>28 نوفمبر 2026</span>
+            <span>•</span>
+            <span>لقاء مفتوح</span>
+          </div>
+          <h3>جلسة حوارية نقدية حول تمثيل العراق في الخطاب الإعلامي الغربي</h3>
+          <p>استضافت المؤسسة باحثين ومختصين لمناقشة الصور النمطية وآليات بناء الرواية المستقلة.</p>
+          <a href="dialogues.html" class="news-link">تفاصيل الجلسة ←</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-thumb">
+          <span class="news-badge">شراكات</span>
+          <img src="images/d3.jpg" alt="برنامج المعرفة والسلطة">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>19 نوفمبر 2026</span>
+            <span>•</span>
+            <span>إعلان</span>
+          </div>
+          <h3>انطلاق سلسلة حلقات بحثية ضمن محور المعرفة والسلطة</h3>
+          <p>سلسلة دراسات قصيرة ومعمقة تسلط الضوء على العلاقة بين المؤسسات المعرفية وصناعة السياسات.</p>
+          <a href="#" class="news-link">استعرض المحور ←</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-thumb">
+          <span class="news-badge">أرشيف</span>
+          <img src="images/d4.jpg" alt="تحديث المكتبة الرقمية">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>10 نوفمبر 2026</span>
+            <span>•</span>
+            <span>المكتبة</span>
+          </div>
+          <h3>إضافة مواد وأوراق مرجعية جديدة إلى مكتبة مؤسسة المأوى</h3>
+          <p>تحديث مستمر للمصادر والدراسات المترجمة والمحلية لتسهيل وصول الباحثين والمهتمين.</p>
+          <a href="archive.html" class="news-link">زيارة المكتبة ←</a>
+        </div>
+      </article>
+
+      <!-- نسخة مكررة لضمان استمرارية الحركة الدائرية بدون فراغ -->
+      <article class="news-card" aria-hidden="true">
+        <div class="news-thumb">
+          <span class="news-badge">إصدارات</span>
+          <img src="images/d1.jpg" alt="">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>5 ديسمبر 2026</span>
+            <span>•</span>
+            <span>بغداد</span>
+          </div>
+          <h3>إطلاق ملف بحثي جديد حول الاستعمار الثقافي وتحولات الهوية</h3>
+          <p>تعلن مؤسسة المأوى عن فتح باب المساهمة البحثية ضمن ملفها الجديد الذي يناقش الذاكرة والخطاب المعاصر.</p>
+          <a href="#" class="news-link" tabindex="-1">اقرأ الخبر ←</a>
+        </div>
+      </article>
+
+      <article class="news-card" aria-hidden="true">
+        <div class="news-thumb">
+          <span class="news-badge">ندوات</span>
+          <img src="images/d2.jpg" alt="">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>28 نوفمبر 2026</span>
+            <span>•</span>
+            <span>لقاء مفتوح</span>
+          </div>
+          <h3>جلسة حوارية نقدية حول تمثيل العراق في الخطاب الإعلامي الغربي</h3>
+          <p>استضافت المؤسسة باحثين ومختصين لمناقشة الصور النمطية وآليات بناء الرواية المستقلة.</p>
+          <a href="dialogues.html" class="news-link" tabindex="-1">تفاصيل الجلسة ←</a>
+        </div>
+      </article>
+
+      <article class="news-card" aria-hidden="true">
+        <div class="news-thumb">
+          <span class="news-badge">شراكات</span>
+          <img src="images/d3.jpg" alt="">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>19 نوفمبر 2026</span>
+            <span>•</span>
+            <span>إعلان</span>
+          </div>
+          <h3>انطلاق سلسلة حلقات بحثية ضمن محور المعرفة والسلطة</h3>
+          <p>سلسلة دراسات قصيرة ومعمقة تسلط الضوء على العلاقة بين المؤسسات المعرفية وصناعة السياسات.</p>
+          <a href="#" class="news-link" tabindex="-1">استعرض المحور ←</a>
+        </div>
+      </article>
+
+      <article class="news-card" aria-hidden="true">
+        <div class="news-thumb">
+          <span class="news-badge">أرشيف</span>
+          <img src="images/d4.jpg" alt="">
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>10 نوفمبر 2026</span>
+            <span>•</span>
+            <span>المكتبة</span>
+          </div>
+          <h3>إضافة مواد وأوراق مرجعية جديدة إلى مكتبة مؤسسة المأوى</h3>
+          <p>تحديث مستمر للمصادر والدراسات المترجمة والمحلية لتسهيل وصول الباحثين والمهتمين.</p>
+          <a href="archive.html" class="news-link" tabindex="-1">زيارة المكتبة ←</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
-
-
 
 
 
@@ -177,14 +312,13 @@
           </a>
         </div>
       </div>
-
       <!-- تصفّح الموقع -->
       <div class="ft-col">
         <h4>تصفّح الموقع</h4>
         <ul>
           <li><a href="index.html">الرئيسية</a></li>
-          <li><a href="about.html">عن المأوى</a></li>
-          <li><a href="dialogues.html">الحوارات والفعاليات</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="dialogues.html">النشاطات</a></li>
           <li><a href="contact.html">تواصل معنا</a></li>
         </ul>
       </div>
@@ -193,9 +327,9 @@
       <div class="ft-col">
         <h4>المحتوى المعرفي</h4>
         <ul>
-          <li><a href="research.html">الأبحاث والدراسات</a></li>
+          <li><a href="news.html">اخبار المؤسسة</a></li>
           <li><a href="articles.html">المقالات</a></li>
-          <li><a href="dossiers.html">الملفات المعرفية</a></li>
+          <li><a href="">اصدارات المؤسسة</a></li>
           <li><a href="archive.html">المكتبة</a></li>
         </ul>
       </div>
