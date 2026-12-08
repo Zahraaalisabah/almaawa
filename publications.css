@@ -1,0 +1,483 @@
+/* ==========================================================
+   صفحة الإصدارات (الكتب والمجلات) – مربعات أصغر وأرتب وألوان متناسقة
+   ========================================================== */
+:root {
+  --pub-bg: #f8f4ec;
+  --pub-card: #fcfaf5;
+  --pub-surface: #efe7d8;
+  --pub-border: #dfd4c0;
+  --pub-ink: #222723;
+  --pub-muted: #5c635c;
+  --pub-forest: #24352a;
+  --pub-olive: #6c7d59;
+  --pub-olive-soft: #e6ece0;
+  --pub-cocoa: #7c5b3e;
+  --pub-cocoa-soft: #f2e8dc;
+}
+
+.publications-page {
+  background: var(--pub-bg);
+  color: var(--pub-ink);
+}
+
+/* ===== القائمة المنسدلة للإصدارات في الهيدر ===== */
+.nav-dd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dd-caret {
+  font-size: 12px;
+  margin-inline-start: 4px;
+  transition: transform 0.25s ease;
+}
+
+.dd-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-start: 0;
+  min-width: 175px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--pub-card);
+  border: 1px solid var(--pub-border);
+  box-shadow: 0 14px 30px rgba(34, 39, 35, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  z-index: 90;
+}
+
+.nav-dd:hover .dd-menu,
+.nav-dd:focus-within .dd-menu,
+.nav-dd.is-open .dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dd:hover .dd-caret,
+.nav-dd.is-open .dd-caret {
+  transform: rotate(180deg);
+}
+
+.dd-menu a {
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pub-ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dd-menu a:hover {
+  background: var(--pub-olive-soft);
+  color: var(--pub-forest);
+}
+
+/* ===== إظهار / إخفاء قسم الكتب أو المجلات ===== */
+.pub-view[hidden] {
+  display: none;
+}
+
+/* ===== بداية الصفحة (Hero) بألوان جوزي/بيجي مرتبة ===== */
+.mag-hero {
+  background:
+    radial-gradient(circle at 14% 50%, rgba(124, 91, 62, 0.13), transparent 45%),
+    radial-gradient(circle at 86% 35%, rgba(108, 125, 89, 0.12), transparent 45%),
+    linear-gradient(125deg, #efe2cf 0%, #e5d4bc 56%, #dcd3c1 100%);
+  border-bottom: 1px solid #d4c1a7;
+  padding: 28px 0;
+}
+
+.books-hero {
+  background:
+    radial-gradient(circle at 14% 50%, rgba(124, 91, 62, 0.15), transparent 45%),
+    radial-gradient(circle at 86% 35%, rgba(108, 125, 89, 0.10), transparent 45%),
+    linear-gradient(125deg, #f0e3d0 0%, #e4d1b7 56%, #dbd1be 100%);
+}
+
+.mag-hero-inner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(252, 249, 243, 0.78);
+  border: 1px solid rgba(124, 91, 62, 0.2);
+  box-shadow: 0 8px 22px rgba(46, 35, 23, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.mag-brand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mag-brand-box h1 {
+  font-size: clamp(26px, 3.3vw, 38px);
+  font-weight: 800;
+  color: var(--pub-forest);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.mag-brand-box p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--pub-muted);
+  margin: 0 0 16px;
+  max-width: 540px;
+}
+
+.switch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  background: var(--pub-cocoa);
+  color: #faf7f0;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.switch-link:hover {
+  background: var(--pub-forest);
+  transform: translateY(-2px);
+}
+
+.mag-hero-visual {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 175px;
+  border: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  box-shadow: 0 6px 18px rgba(46, 35, 23, 0.08);
+}
+
+.mag-hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== مربعات الكتب والمجلات المصغرة والمرتبة ===== */
+.mag-issues {
+  max-width: 1020px;
+  padding: 34px 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.issue-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 132px;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--pub-card);
+  border: 1px solid var(--pub-border);
+  box-shadow: 0 4px 14px rgba(34, 39, 35, 0.04);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+}
+
+.issue-row::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  inset-inline-start: 0;
+  width: 3.5px;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(180deg, var(--pub-cocoa), var(--pub-olive));
+  transition: width 0.24s ease;
+}
+
+.issue-row:hover {
+  transform: translateY(-2px);
+  background: #fffefa;
+  border-color: #cbbba0;
+  box-shadow: 0 10px 22px rgba(34, 39, 35, 0.075);
+}
+
+.issue-row:hover::before {
+  width: 5px;
+}
+
+.issue-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.issue-copy h2 {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 800;
+  color: var(--pub-forest);
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(223, 212, 192, 0.75);
+  width: 100%;
+  line-height: 1.4;
+}
+
+.issue-copy p {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--pub-muted);
+  margin: 0 0 14px;
+}
+
+.issue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--pub-cocoa-soft);
+  color: var(--pub-cocoa);
+  border: 1px solid rgba(124, 91, 62, 0.24);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.issue-btn:hover {
+  background: var(--pub-forest);
+  color: #faf7f0;
+  border-color: var(--pub-forest);
+}
+
+.issue-cover {
+  width: 132px;
+  height: 168px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  padding: 5px;
+  box-shadow: 0 5px 14px rgba(34, 39, 35, 0.06);
+  justify-self: end;
+}
+
+.issue-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.issue-row:hover .issue-cover img {
+  transform: scale(1.03);
+}
+
+/* ===== نافذة المعاينة ===== */
+.pub-dialog {
+  width: min(700px, 92vw);
+  max-height: 88vh;
+  border: 1px solid var(--pub-border);
+  border-radius: 18px;
+  padding: 0;
+  margin: auto;
+  background: var(--pub-card);
+  color: var(--pub-ink);
+  box-shadow: 0 24px 60px rgba(20, 26, 21, 0.22);
+  overflow: auto;
+}
+
+.pub-dialog::backdrop {
+  background: rgba(20, 26, 21, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.pub-dialog-box {
+  position: relative;
+  padding: 26px 24px;
+}
+
+.pub-dialog-close {
+  float: left;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--pub-border);
+  background: var(--pub-bg);
+  color: var(--pub-ink);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dlg-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 7px;
+  background: var(--pub-olive-soft);
+  color: var(--pub-forest);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dlg-meta {
+  font-size: 13px;
+  color: var(--pub-cocoa);
+  font-weight: 700;
+  margin: 8px 0 14px;
+}
+
+.dlg-cover img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--pub-border);
+}
+
+.dlg-desc {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--pub-muted);
+}
+
+/* ===== الهيدر الزجاجي عند التمرير ===== */
+header.scrolled {
+  background: rgba(248, 244, 236, 0.88) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border-bottom: 1px solid var(--pub-border);
+  box-shadow: 0 5px 22px rgba(34, 39, 35, 0.08);
+}
+
+header.scrolled .brand .t { color: var(--pub-forest) !important; }
+header.scrolled nav a { color: var(--pub-ink) !important; }
+header.scrolled nav a:hover, header.scrolled nav a.on { color: var(--pub-cocoa) !important; }
+header.scrolled .tools a { color: var(--pub-forest) !important; }
+
+/* ===== الفوتر الزجاجي ===== */
+.site-footer {
+  position: relative;
+  margin: 0;
+  width: 100vw;
+  margin-top: 28px;
+  margin-inline: calc(50% - 50vw);
+  padding: 56px 20px 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(108, 125, 89, 0.42), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(124, 91, 62, 0.36), transparent 45%),
+    #19221c;
+  overflow: hidden;
+}
+
+.site-footer::before, .site-footer::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+.site-footer::before { width: 260px; height: 260px; background: rgba(108, 125, 89, 0.32); top: -60px; right: 8%; }
+.site-footer::after { width: 300px; height: 300px; background: rgba(215, 219, 193, 0.18); bottom: -120px; left: 6%; }
+
+.ft-glass {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 38px 18px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(250, 247, 240, 0.11), rgba(250, 247, 240, 0.04));
+  border: 1px solid rgba(223, 212, 192, 0.2);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #faf7f0;
+}
+
+.ft-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 36px; }
+.ft-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ft-brand img { height: 56px; width: auto; }
+.ft-brand span { font-weight: 800; font-size: 16px; line-height: 1.4; color: #faf7f0; }
+.ft-about p { font-size: 13px; line-height: 1.95; color: #e2e8dc; opacity: 0.86; margin-bottom: 22px; max-width: 360px; }
+.ft-social { display: flex; flex-wrap: wrap; gap: 10px; }
+.ft-social a {
+  --c: var(--pub-olive);
+  position: relative;
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 16px;
+  color: #e2e8dc;
+  background: rgba(250, 247, 240, 0.08);
+  border: 1px solid rgba(223, 212, 192, 0.2);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s, box-shadow 0.35s, color 0.35s, border-color 0.35s;
+}
+.ft-social svg { width: 19px; height: 19px; }
+.ft-social a:hover {
+  transform: translateY(-6px) rotate(-6deg);
+  color: #fff;
+  background: var(--c);
+  border-color: var(--c);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 50%, transparent);
+}
+.s-ig { --c: #b83b7e; } .s-tg { --c: #2b94c7; } .s-x { --c: #4c524d; }
+.s-yt { --c: #c93732; } .s-tt { --c: #289e98; } .s-fb { --c: #3c65b8; }
+
+.ft-social a::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+  color: #222723; background: #e2e8dc;
+  opacity: 0; pointer-events: none; transition: 0.3s;
+}
+.ft-social a:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.ft-col h4 { position: relative; font-size: 16px; font-weight: 800; color: #faf7f0; margin-bottom: 18px; padding-bottom: 12px; }
+.ft-col h4::after { content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 34px; height: 3px; border-radius: 3px; background: var(--pub-olive); }
+.ft-col ul { list-style: none; }
+.ft-col li { margin-bottom: 10px; }
+.ft-col ul a { font-size: 13.5px; color: #e2e8dc; opacity: 0.85; transition: 0.25s; }
+.ft-col ul a:hover { opacity: 1; color: #fff; padding-inline-start: 6px; }
+.ft-cta p { font-size: 13px; line-height: 1.9; color: #e2e8dc; opacity: 0.85; margin-bottom: 16px; }
+.ft-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 10px; background: var(--pub-olive); color: #faf7f0; font-size: 13px; font-weight: 800; transition: 0.3s; }
+.ft-btn:hover { background: var(--pub-cocoa); }
+.ft-bottom { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(223, 212, 192, 0.16); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: #e2e8dc; opacity: 0.82; }
+.ft-up { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(250, 247, 240, 0.12); color: #faf7f0; font-weight: 800; transition: 0.25s; }
+.ft-up:hover { background: var(--pub-olive); }
+
+@media (max-width: 860px) {
+  .mag-hero-inner { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+  .mag-hero-visual { height: 165px; }
+  .issue-row { grid-template-columns: 1fr 112px; gap: 16px; padding: 16px; }
+  .issue-cover { width: 112px; height: 144px; }
+  .ft-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .issue-row { grid-template-columns: 1fr; padding: 16px; }
+  .issue-cover { width: 120px; height: 150px; justify-self: start; }
+  .ft-grid { grid-template-columns: 1fr; }
+  .ft-glass { padding: 28px 20px 16px; }
+}
