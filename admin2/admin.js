@@ -11,11 +11,12 @@ let quillPage = null;
 const $ = (id) => document.getElementById(id);
 
 const typeNames = {
-  research: "بحث ودراسة",
-  article: "مقال",
-  dossier: "ملف معرفي",
-  book: "مكتبة / أرشيف",
-  dialogue: "حوار وفعالية"
+  news: "أخبار المؤسسة",
+  research: "الأبحاث والدراسات",
+  article: "المقالات",
+  dossier: "الملفات المعرفية",
+  book: "الإصدارات",
+  dialogue: "النشاطات"
 };
 
 const statusNames = {
@@ -33,13 +34,8 @@ const statusNames = {
 
 // التصنيفات / الأنواع الفرعية لكل صفحة حسب نوع المحتوى
 const pageCategoriesMap = {
-  article: [
-    "مقالات فكرية",
-    "تحليلات ثقافية",
-    "قراءات في الكتب",
-    "مقالات نقدية",
-    "مقالات رأي"
-  ],
+  news: [],
+  article: [],
   research: [
     "الدراسات البحثية",
     "الأوراق العلمية",
@@ -56,17 +52,11 @@ const pageCategoriesMap = {
   ],
   dialogue: [
     "شاهد",
-    "اقرأ",
-    "الندوات القادمة"
+    "نشاطات المؤسسة"
   ],
   book: [
-    "2026",
-    "2025",
-    "2024",
-    "2023",
-    "2022",
-    "2020",
-    "2019"
+    "كتاب",
+    "مجلة"
   ]
 };
 
@@ -141,14 +131,23 @@ function escapeHtml(value) {
 
 function updateCategoryOptions(typeVal, currentVal = "") {
   const select = $("itemCategory");
+  const hint = $("categoryHint");
   if (!select) return;
-  const list = pageCategoriesMap[typeVal] || ["عام"];
-  select.innerHTML = list.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join("");
-  if (currentVal && list.includes(currentVal)) {
-    select.value = currentVal;
-  } else {
-    select.value = list[0];
+  const list = pageCategoriesMap[typeVal] || [];
+  if (!list.length) {
+    select.innerHTML = '<option value="">لا يوجد تصنيف فرعي</option>';
+    select.value = "";
+    select.disabled = true;
+    if (hint) hint.textContent = typeVal === "article" || typeVal === "news"
+      ? "هذا النوع يُنشر دون تصنيف فرعي."
+      : "لا توجد تصنيفات معرفة لهذا النوع حالياً.";
+    return;
   }
+  select.disabled = false;
+  select.innerHTML = '<option value="">اختاري النوع</option>' +
+    list.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join("");
+  select.value = currentVal && list.includes(currentVal) ? currentVal : "";
+  if (hint) hint.textContent = "اختاري النوع المناسب حتى يظهر المحتوى ضمن القسم الصحيح.";
 }
 
 $("itemType")?.addEventListener("change", (e) => {
@@ -445,7 +444,7 @@ async function openContentDialog(item = null) {
   $("saveContentBtn").textContent = item ? "حفظ التعديلات" : "حفظ ونشر المحتوى";
 
   const meta = (item && item.meta) || {};
-  const initialType = item ? (item.type || "article") : "article";
+  const initialType = item ? (item.type || "article") : "news";
   const initialCat = item ? (item.category || meta.category || meta.sub_category || "") : "";
 
   $("itemTitle").value = item ? (item.title || "") : "";
@@ -518,10 +517,7 @@ $("contentForm").addEventListener("submit", async (e) => {
       ? (chosenOption.getAttribute("data-title") || chosenOption.textContent || "").trim()
       : "";
 
-    let chosenType = $("itemType").value;
-    if (chosenDossierId && chosenType === "dossier") {
-      chosenType = "article";
-    }
+    const chosenType = $("itemType").value;
 
     const videoUrl = $("itemVideoUrl") ? $("itemVideoUrl").value.trim() : "";
 
@@ -532,7 +528,7 @@ $("contentForm").addEventListener("submit", async (e) => {
       meta: {
         ...(existingItem && existingItem.meta ? existingItem.meta : {}),
         author: $("itemAuthor").value.trim(),
-        category: $("itemCategory") ? $("itemCategory").value : "",
+        category: $("itemCategory") && !$("itemCategory").disabled ? $("itemCategory").value : "",
         read_time: $("itemReadTime") ? $("itemReadTime").value.trim() : "",
         excerpt: $("itemExcerpt").value.trim(),
         content: quillContent ? quillContent.root.innerHTML : "",

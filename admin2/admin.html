@@ -85,16 +85,17 @@
 
       <!-- 2. المحتوى والمنشورات -->
       <section class="view hidden" id="contentView">
-        <div class="section-intro"><div><h1>المحتوى والمنشورات</h1><p>إضافة وتعديل وحذف الأبحاث والمقالات والملفات المعرفية.</p></div><button class="btn primary" id="newContentBtn">＋ إضافة منشور جديد</button></div>
+        <div class="section-intro"><div><h1>المحتوى والمنشورات</h1><p>إضافة وإدارة أخبار المؤسسة والمقالات والأبحاث والملفات والنشاطات والإصدارات.</p></div><button class="btn primary" id="newContentBtn">＋ إضافة منشور جديد</button></div>
         <div class="filters">
           <input id="contentSearch" type="search" placeholder="ابحثي بعنوان المنشور أو الكاتب…">
           <select id="typeFilter">
-            <option value="">كل الصفحات / الأنواع</option>
+            <option value="">كل أنواع المحتوى</option>
+            <option value="news">أخبار المؤسسة</option>
             <option value="article">المقالات</option>
             <option value="research">الأبحاث والدراسات</option>
             <option value="dossier">الملفات المعرفية</option>
-            <option value="book">المكتبة / الأرشيف</option>
-            <option value="dialogue">الحوارات والفعاليات</option>
+            <option value="dialogue">النشاطات</option>
+            <option value="book">الإصدارات</option>
           </select>
           <select id="statusFilter">
             <option value="">كل الحالات</option>
@@ -179,16 +180,18 @@
         <div>
           <label for="itemType">الصفحة   *</label>
           <select id="itemType" required>
-            <option value="article">المقالات </option>
-            <option value="research">الأبحاث والدراسات </option>
+            <option value="news">أخبار المؤسسة</option>
+            <option value="article">المقالات</option>
+            <option value="research">الأبحاث والدراسات</option>
             <option value="dossier">الملفات المعرفية</option>
-            <option value="book">المكتبة / الأرشيف </option>
-            <option value="dialogue">الحوارات والفعاليات </option>
+            <option value="dialogue">النشاطات</option>
+            <option value="book">الإصدارات</option>
           </select>
         </div>
         <div>
-          <label for="itemCategory">التصنيف / النوع الفرعي داخل الصفحة</label>
+          <label for="itemCategory">نوع المحتوى داخل الصفحة (إن وجد)</label>
           <select id="itemCategory"></select>
+          <small class="muted" id="categoryHint">اختاري التصنيف المناسب لهذا النوع من المحتوى.</small>
         </div>
         <div>
   <label for="itemDossierSelect">ربط بملف معرفي (لاختيار الملف الذي ينتمي إليه المنشور)</label>
