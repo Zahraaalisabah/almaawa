@@ -552,3 +552,59 @@ if (dataObj.videoUrl) {
     fetchDialogues();
   });
 })();
+(() => {
+  const selector = ".e-upcoming, .e-feature, .e-ev, .e-card";
+
+  function applyReveal() {
+    const targets = Array.from(document.querySelectorAll(selector)).filter((el) => {
+      // نتجاهل العناصر المخفية حالياً بسبب الفلترة أو hidden
+      if (el.hidden) return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== "none" && style.visibility !== "hidden";
+    });
+
+    if (!targets.length) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      targets.forEach((el) => {
+        el.classList.remove("e-reveal");
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -25px 0px"
+      }
+    );
+
+    targets.forEach((el, idx) => {
+      if (el.classList.contains("is-visible")) return;
+
+      el.classList.add("e-reveal");
+
+      if (el.matches(".e-card, .e-ev")) {
+        el.style.transitionDelay = `${(idx % 3) * 60}ms`;
+      }
+
+      observer.observe(el);
+    });
+  }
+
+  window.refreshDialoguesReveal = applyReveal;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyReveal);
+  } else {
+    applyReveal();
+  }
+})();

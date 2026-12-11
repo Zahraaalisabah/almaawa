@@ -484,3 +484,34 @@ header .brand .t {
   background: #e7ede0;
   color: #223228;
 }
+/* ===== حركة ظهور لطيفة للمحتوى عند التمرير ===== */
+
+.e-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.e-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* حركة خفيفة للبطاقات والأحداث */
+.e-ev.e-reveal,
+.e-card.e-reveal {
+  transform: translateY(10px);
+  transition-duration: 0.5s;
+}
+
+/* احترام تفضيل المستخدم لتقليل الحركات */
+@media (prefers-reduced-motion: reduce) {
+  .e-reveal,
+  .e-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

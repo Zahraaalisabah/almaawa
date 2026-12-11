@@ -991,3 +991,239 @@ header .brand .t {
   background: #e7ede0;
   color: #223228;
 }
+
+/* ===== بطاقة العضو التفاعلية والدولة ===== */
+
+.b-board li {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.b-member-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--soft-bg);
+  border: 0;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.b-member-btn:hover {
+  background: #e9ece2;
+}
+
+.b-member-btn:focus-visible {
+  outline: 2px solid var(--dark-green);
+  outline-offset: -2px;
+}
+
+.b-binfo h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--black);
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.b-binfo .b-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark-green);
+}
+
+.b-binfo .b-country::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brown);
+}
+
+/* ===== نافذة السيرة الذاتية المصغرة (Modal) ===== */
+
+.b-cv-backdrop[hidden] {
+  display: none;
+}
+
+.b-cv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(20, 23, 19, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  animation: cvFadeIn 0.2s ease;
+}
+
+.b-cv-card {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  background: var(--card, #fdfcf9);
+  border: 1px solid var(--beige, #D8D2C3);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 48px rgba(20, 23, 19, 0.24);
+  text-align: right;
+  animation: cvSlideUp 0.24s ease;
+}
+
+.b-cv-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--beige, #D8D2C3);
+  background: var(--soft-bg);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.b-cv-close:hover {
+  background: var(--dark-green);
+  color: var(--bg);
+  transform: rotate(90deg);
+}
+
+.b-cv-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline-end: 36px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--beige, #D8D2C3);
+}
+
+.b-cv-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--earth);
+  flex: none;
+}
+
+.b-cv-title h4 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.b-cv-country {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dark-green);
+  background: #e7ede0;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.b-cv-body {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.b-cv-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 3px;
+}
+
+.b-cv-role {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.b-cv-bio {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--dark);
+  margin: 0;
+}
+
+.b-cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.b-cv-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--soft-bg);
+  border: 1px solid var(--beige, #D8D2C3);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+@keyframes cvFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cvSlideUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* ===== حركة ظهور لطيفة للمحتوى عند التمرير ===== */
+
+.b-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.b-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* تأخير بسيط ومتدرج لبطاقات الأعضاء والأهداف لتبدو كأنها تتنفس بهدوء */
+.b-board li.b-reveal,
+.b-goals li.b-reveal {
+  transform: translateY(10px);
+  transition-duration: 0.5s;
+}
+
+/* احترام تفضيل المستخدم لتقليل الحركات */
+@media (prefers-reduced-motion: reduce) {
+  .b-reveal,
+  .b-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

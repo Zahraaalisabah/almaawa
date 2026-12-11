@@ -94,10 +94,12 @@
   <!-- روابط أقسام الصفحة -->
   <nav class="b-tabs" id="tabs" aria-label="أقسام الصفحة">
     <a class="b-tab on" href="#who" data-id="who"><svg class="b-ic big"><use href="#i-home"/></svg><span>من نحن؟</span></a>
+        <a class="b-tab" href="#board" data-id="board"><svg class="b-ic big"><use href="#i-user"/></svg><span>أعضاء الهيئة الاستشارية</span></a>
+
     <a class="b-tab" href="#vision" data-id="vision"><svg class="b-ic big"><use href="#i-eye"/></svg><span>الرؤية</span></a>
+        <a class="b-tab" href="#goals" data-id="goals"><svg class="b-ic big"><use href="#i-target"/></svg><span>الأهداف</span></a>
+
     <a class="b-tab" href="#message" data-id="message"><svg class="b-ic big"><use href="#i-plane"/></svg><span>الرسالة</span></a>
-    <a class="b-tab" href="#goals" data-id="goals"><svg class="b-ic big"><use href="#i-target"/></svg><span>الأهداف</span></a>
-    <a class="b-tab" href="#board" data-id="board"><svg class="b-ic big"><use href="#i-user"/></svg><span>أعضاء الهيئة الاستشارية</span></a>
   </nav>
 
   <!-- من نحن؟ -->
@@ -138,77 +140,104 @@
     </ol>
   </article>
 
-  <!-- كارت أعضاء الهيئة الاستشارية (8 أعضاء) -->
-  <article class="b-pillar board-full" id="board" data-n="04">
-    <div class="b-ph"><span class="b-pico"><svg class="b-ic huge"><use href="#i-user"/></svg></span><h3>أعضاء الهيئة الاستشارية</h3></div>
-    <p class="b-pk">نخبة من الباحثين والأكاديميين</p>
+<!-- كارت أعضاء الهيئة الاستشارية (8 أعضاء) -->
+<article class="b-pillar board-full" id="board" data-n="01">
+  <div class="b-ph">
+    <span class="b-pico"><svg class="b-ic huge"><use href="#i-user"/></svg></span>
+    <h3>أعضاء الهيئة الاستشارية</h3>
+  </div>
+  <p class="b-pk">نخبة من الباحثين والأكاديميين — اضغط على اسم العضو لاستعراض نبذة تعريفية</p>
 
-    <ul class="b-board">
-      <li>
-        <img class="b-avatar-img" src="images/٧.png" alt="د. اسم العضو الأول" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+  <ul class="b-board" id="boardList">
+    <li>
+      <button type="button" class="b-member-btn" data-member="0" aria-label="عرض السيرة الذاتية لـ د. علي طاهر الحمود">
+        <img class="b-avatar-img" src="images/٧.png" alt="د. علي طاهر الحمود" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">١</span>
         <div class="b-binfo">
           <h4>د. علي طاهر الحمود</h4>
+          <span class="b-country">العراق</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/٦.png" alt="د. اسم العضو الثاني" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="1" aria-label="عرض السيرة الذاتية لـ أ. حسين سمير محمد">
+        <img class="b-avatar-img" src="images/٦.png" alt="أ. حسين سمير محمد" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٢</span>
         <div class="b-binfo">
-          <h4>أ.حسين سمير محمد </h4>
+          <h4>أ. حسين سمير محمد</h4>
+          <span class="b-country">العراق</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/١.png" alt="أ. د. اسم العضو الثالث" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="2" aria-label="عرض السيرة الذاتية لـ د. حمادي ذيوب">
+        <img class="b-avatar-img" src="images/١.png" alt="د. حمادي ذيوب" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٣</span>
         <div class="b-binfo">
-          <h4>د.حمادي ذيوب </h4>
+          <h4>د. حمادي ذيوب</h4>
+          <span class="b-country">تونس</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/٣.png" alt="د. اسم العضو الرابع" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="3" aria-label="عرض السيرة الذاتية لـ د. شريف الدين بن دوبه">
+        <img class="b-avatar-img" src="images/٣.png" alt="د. شريف الدين بن دوبه" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٤</span>
         <div class="b-binfo">
-          <h4>د.شريف الدين بن دوبه </h4>
+          <h4>د. شريف الدين بن دوبه</h4>
+          <span class="b-country">الجزائر</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/٨.png" alt="د. اسم العضو الخامس" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="4" aria-label="عرض السيرة الذاتية لـ د. ليلى شمس الدين">
+        <img class="b-avatar-img" src="images/٨.png" alt="د. ليلى شمس الدين" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٥</span>
         <div class="b-binfo">
-          <h4>د.ليلئ شمس الدين </h4>
+          <h4>د. ليلى شمس الدين</h4>
+          <span class="b-country">لبنان</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/٢.png" alt="أ. اسم العضو السادس" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="5" aria-label="عرض السيرة الذاتية لـ د. فوزي العلوي">
+        <img class="b-avatar-img" src="images/٢.png" alt="د. فوزي العلوي" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٦</span>
         <div class="b-binfo">
-          <h4>د.فوزي العلوي </h4>
+          <h4>د. فوزي العلوي</h4>
+          <span class="b-country">تونس</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/٤.png" alt="د. اسم العضو السابع" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="6" aria-label="عرض السيرة الذاتية لـ د. إسلام أوزكان">
+        <img class="b-avatar-img" src="images/٤.png" alt="د. إسلام أوزكان" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٧</span>
         <div class="b-binfo">
-          <h4>د.اسلام اوزكان </h4>
+          <h4>د. إسلام أوزكان</h4>
+          <span class="b-country">تركيا</span>
         </div>
-      </li>
+      </button>
+    </li>
 
-      <li>
-        <img class="b-avatar-img" src="images/٥.png" alt="د. اسم العضو الثامن" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+    <li>
+      <button type="button" class="b-member-btn" data-member="7" aria-label="عرض السيرة الذاتية لـ الإعلامية رندلى جبور">
+        <img class="b-avatar-img" src="images/٥.png" alt="الإعلامية رندلى جبور" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
         <span class="b-avatar-fallback" style="display:none;">٨</span>
         <div class="b-binfo">
-          <h4>الاعلامية رندلى جبور </h4>
+          <h4>الإعلامية رندلى جبور</h4>
+          <span class="b-country">لبنان</span>
         </div>
-      </li>
-    </ul>
-  </article>
+      </button>
+    </li>
+  </ul>
+</article>
 </section>
 
   <!-- ساهم معنا + نموذج تقديم مادة -->
@@ -319,6 +348,32 @@
 
   </div>
 </footer>
+
+<!-- نافذة السيرة الذاتية المصغرة لعضو الهيئة الاستشارية -->
+<div class="b-cv-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvName" hidden>
+  <div class="b-cv-card">
+    <button type="button" class="b-cv-close" id="cvClose" aria-label="إغلاق">✕</button>
+
+    <div class="b-cv-head">
+      <img id="cvAvatar" class="b-cv-avatar" src="" alt="">
+      <div class="b-cv-title">
+        <h4 id="cvName"></h4>
+        <span id="cvCountry" class="b-cv-country"></span>
+      </div>
+    </div>
+
+    <div class="b-cv-body">
+      <div class="b-cv-role-wrap">
+        <span class="b-cv-label">التخصص / الصفة</span>
+        <p id="cvRole" class="b-cv-role"></p>
+      </div>
+
+      <p id="cvBio" class="b-cv-bio"></p>
+
+      <div id="cvTags" class="b-cv-tags"></div>
+    </div>
+  </div>
+</div>
 
 <script src="about.js"></script>
 </body>
