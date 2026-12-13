@@ -829,3 +829,123 @@ header.scrolled .tools a { color: var(--pub-forest) !important; }
     justify-self: start;
   }
 }
+
+
+/* =========================================
+   MOBILE PUBLICATION CARDS – ALMAAWA
+   تحسين كروت الكتب والمجلات
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .mag-issues {
+    width: 100%;
+    padding: 22px 14px 28px;
+    gap: 16px;
+  }
+
+  .issue-row {
+    display: grid;
+    grid-template-columns: 1fr 112px;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    background: #F5F4EF;
+    border: 1px solid #D7D2C3;
+    box-shadow: 0 5px 16px rgba(30, 31, 28, 0.06);
+  }
+
+  .issue-row::before {
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+  }
+
+  .issue-copy {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .issue-copy h2 {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    color: #3F463A;
+  }
+
+  .issue-copy p {
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+    color: #62665B;
+  }
+
+  .issue-btn {
+    font-size: 11px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  .issue-cover {
+    grid-column: 2;
+    grid-row: 1;
+    width: 112px;
+    height: 155px;
+    justify-self: center;
+    align-self: center;
+    padding: 4px;
+    border-radius: 9px;
+    background: #EAE9DF;
+    border: 1px solid #D7D2C3;
+    box-shadow: 0 5px 13px rgba(30, 31, 28, 0.10);
+  }
+
+  .issue-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+}
+
+/* الهواتف الصغيرة */
+@media (max-width: 380px) {
+
+  .mag-issues {
+    padding-inline: 10px;
+  }
+
+  .issue-row {
+    grid-template-columns: minmax(0, 1fr) 94px;
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .issue-cover {
+    width: 94px;
+    height: 135px;
+  }
+
+  .issue-copy h2 {
+    font-size: 13px;
+  }
+
+  .issue-copy p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .issue-btn {
+    font-size: 10px;
+    padding: 7px 8px;
+  }
+}
+
