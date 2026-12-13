@@ -471,3 +471,369 @@ header .brand .t {
   background: #e7ede0;
   color: #223228;
 }
+
+
+/* =========================================
+   تحسين صفحة التواصل – الهواتف والأجهزة اللوحية
+   ========================================= */
+
+/* الشاشات المتوسطة */
+@media (max-width: 900px) {
+  .c-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .c-formcard {
+    padding: 24px;
+  }
+
+  .c-info {
+    padding: 24px;
+  }
+
+  .c-hero,
+  .c-in {
+    min-height: 230px;
+  }
+
+  .c-art {
+    width: 100%;
+    opacity: .38;
+  }
+
+  .c-txt {
+    width: 100%;
+  }
+}
+
+/* الهواتف */
+@media (max-width: 640px) {
+
+  /* منع التمدد الأفقي */
+  .contact-page {
+    overflow-x: hidden;
+  }
+
+  .contact-page .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 14px;
+    box-sizing: border-box;
+  }
+
+  /* الهيدر */
+  header .bar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  header .brand {
+    gap: 9px;
+  }
+
+  header .brand img {
+    height: 43px !important;
+    width: auto;
+  }
+
+  header .brand .t {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  header nav {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    gap: 17px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 8px 2px 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header nav a,
+  header nav .nav-dd {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  header .tools {
+    display: none;
+  }
+
+  /* واجهة الصفحة */
+  .c-hero {
+    min-height: 190px;
+  }
+
+  .c-art {
+    width: 100%;
+    opacity: .32;
+  }
+
+  .c-art img {
+    object-position: center;
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 55%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 55%);
+  }
+
+  .c-in {
+    min-height: 190px;
+    padding: 25px 20px;
+  }
+
+  .c-txt {
+    width: 100%;
+  }
+
+  .c-hero h1 {
+    font-size: 34px;
+    margin-bottom: 7px;
+  }
+
+  .c-hero h2 {
+    max-width: 280px;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+  }
+
+  .c-rule {
+    width: 58px;
+  }
+
+  /* الفاصل */
+  .c-section-divider {
+    margin: 22px 0;
+    gap: 10px;
+  }
+
+  .c-divider-line {
+    width: 42px;
+  }
+
+  /* النموذج */
+  .c-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 25px;
+  }
+
+  .c-formcard {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 19px 15px;
+    border-radius: 12px;
+  }
+
+  .c-formcard h2 {
+    font-size: 21px;
+  }
+
+  .c-sub {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+
+  .c-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* خيارات نوع الرسالة */
+  .c-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .c-pill {
+    min-width: 0;
+  }
+
+  .c-pb {
+    width: 100%;
+    height: auto;
+    min-height: 43px;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 5px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .c-pb .c-ic {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* حقول النموذج */
+  .c-field {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 47px;
+    padding-inline: 12px;
+    gap: 9px;
+  }
+
+  .c-field input,
+  .c-field select {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .c-area {
+    min-height: 125px;
+    padding: 12px;
+  }
+
+  .c-area textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.9;
+    min-height: 100px;
+  }
+
+  .c-actions {
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .c-submit {
+    width: 100%;
+    min-height: 47px;
+    justify-content: center;
+    padding: 0 15px;
+    font-size: 14px;
+  }
+
+  .c-note {
+    line-height: 1.8;
+  }
+
+  /* معلومات التواصل */
+  .c-info {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .c-info h2 {
+    font-size: 20px;
+    margin-bottom: 17px;
+  }
+
+  .c-list {
+    gap: 17px;
+  }
+
+  .c-list li {
+    gap: 10px;
+  }
+
+  .c-list b {
+    font-size: 13px;
+  }
+
+  .c-list span {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .c-big {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .c-ico .c-ic {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* أيقونات التواصل الاجتماعي */
+  .c-follow {
+    margin-top: 17px;
+    padding-top: 13px;
+  }
+
+  .c-social {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .c-social a {
+    width: 35px;
+    height: 35px;
+  }
+
+  .c-social svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* الخريطة */
+  .c-map {
+    width: 100%;
+    height: 190px;
+    margin-top: 17px;
+  }
+
+  .c-map iframe {
+    width: 100%;
+    height: 190px;
+  }
+
+  /* القسم الختامي */
+  .maawa-closing {
+    width: calc(100% - 28px);
+    margin: 30px auto 22px;
+  }
+}
+
+/* الهواتف الصغيرة */
+@media (max-width: 380px) {
+  .c-formcard {
+    padding: 16px 12px;
+  }
+
+  .c-pills {
+    gap: 6px;
+  }
+
+  .c-pb {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+
+  .c-hero h1 {
+    font-size: 30px;
+  }
+
+  .c-hero h2 {
+    font-size: 13px;
+  }
+
+  .c-info {
+    padding: 18px 13px;
+  }
+}

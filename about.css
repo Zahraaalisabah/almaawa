@@ -1227,3 +1227,310 @@ header .brand .t {
     transition: none !important;
   }
 }
+
+
+
+/* ==========================================
+   تحسين صفحة من نحن للهواتف
+   ========================================== */
+
+@media (max-width: 600px) {
+
+  /* هيرو صفحة من نحن */
+  .b-hero {
+    min-height: 210px;
+  }
+
+  .b-art {
+    width: 100%;
+    opacity: .32;
+  }
+
+  .b-art img {
+    object-position: center;
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 75%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 75%);
+  }
+
+  .b-in {
+    min-height: 210px;
+    padding: 35px 20px;
+    align-items: center;
+  }
+
+  .b-txt {
+    width: 100%;
+    text-align: right;
+  }
+
+  .b-hero h1 {
+    font-size: 32px;
+    line-height: 1.5;
+  }
+
+  .b-hero h2 {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 13px;
+  }
+
+  /* روابط الأقسام */
+  .b-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .b-tab {
+    height: auto;
+    min-height: 43px;
+    padding: 9px 6px;
+    gap: 6px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .b-tab .b-ic {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* من نحن والصورة */
+  .b-who {
+    flex-direction: column-reverse;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .b-whoimg {
+    width: 100%;
+  }
+
+  .b-whoimg img {
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .b-whotxt h2 {
+    font-size: 24px;
+  }
+
+  .b-whotxt p {
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  /* بطاقات الرؤية والرسالة */
+  .b-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 5px;
+    row-gap: 16px;
+  }
+
+  .b-val {
+    padding: 8px 10px;
+    border-inline-start: 0;
+  }
+
+  .b-val h3 {
+    font-size: 16px;
+  }
+
+  .b-val p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* بطاقات الرؤية والرسالة والأهداف */
+  .b-pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .b-pillar,
+  .b-pillar.wide,
+  .b-pillar.board-full {
+    grid-column: 1;
+    padding: 19px 16px;
+  }
+
+  .b-ph {
+    gap: 10px;
+  }
+
+  .b-pico {
+    width: 45px;
+    height: 45px;
+  }
+
+  .b-ph h3 {
+    font-size: 19px;
+  }
+
+  .b-pk {
+    font-size: 15px;
+  }
+
+  .b-pillar p:not(.b-pk) {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* قائمة الأهداف */
+  .b-goals {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .b-goals li {
+    font-size: 13px;
+    line-height: 1.9;
+    gap: 9px;
+  }
+
+  /* الهيئة الاستشارية */
+  .b-board {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .b-board li {
+    width: 100%;
+  }
+
+  .b-member-btn {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .b-binfo h4 {
+    font-size: 13px;
+  }
+
+  .b-binfo .b-country {
+    font-size: 11px;
+  }
+
+  /* ساهم معنا */
+  .b-contrib {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .b-form-card {
+    padding: 17px 13px;
+  }
+
+  .b-form-card h2 {
+    font-size: 19px;
+  }
+
+  .b-form {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .b-field {
+    min-height: 44px;
+    height: auto;
+    padding: 10px 12px;
+  }
+
+  .b-field input,
+  .b-field textarea {
+    font-size: 14px;
+  }
+
+  .b-upload {
+    min-height: 45px;
+    height: auto;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .b-actions {
+    gap: 10px;
+  }
+
+  .b-submit {
+    width: 100%;
+  }
+
+  /* بطاقة ساهم معنا */
+  .b-join {
+    min-height: 0;
+  }
+
+  .b-joinimg {
+    width: 100%;
+    opacity: .20;
+  }
+
+  .b-jointxt {
+    width: 100%;
+    padding: 22px 17px;
+  }
+
+  .b-jointxt h2 {
+    font-size: 26px;
+  }
+
+  .b-jointxt h3 {
+    font-size: 17px;
+  }
+
+  .b-jointxt p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .b-btn {
+    padding: 10px 22px;
+    font-size: 13px;
+  }
+
+  .b-accept li {
+    font-size: 12px;
+  }
+
+  /* نافذة السيرة الذاتية */
+  .b-cv-backdrop {
+    padding: 10px;
+  }
+}
+
+/* الهواتف الصغيرة */
+@media (max-width: 380px) {
+
+  .b-in {
+    padding-inline: 15px;
+  }
+
+  .b-hero h1 {
+    font-size: 28px;
+  }
+
+  .b-tab {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .b-whotxt h2 {
+    font-size: 22px;
+  }
+
+  .b-whoimg img {
+    height: 190px;
+  }
+
+  .b-pillar,
+  .b-pillar.wide,
+  .b-pillar.board-full {
+    padding: 16px 13px;
+  }
+
+  .b-jointxt h2 {
+    font-size: 23px;
+  }
+}

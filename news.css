@@ -155,3 +155,275 @@ header .brand .t {
   background: #e7ede0;
   color: #223228;
 }
+
+
+/* =========================================
+   تحسين عرض صفحة أخبار المؤسسة على الهاتف
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  /* منع التمدد الأفقي */
+  .news-page {
+    overflow-x: hidden;
+  }
+
+  /* الهيدر والشعار */
+  header {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  header .bar {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  header .brand {
+    gap: 8px;
+  }
+
+  header .brand img {
+    height: 43px !important;
+    width: auto !important;
+  }
+
+  header .brand .t {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  header nav {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 17px;
+    padding: 10px 2px;
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header nav a {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  header .tools {
+    display: none;
+  }
+
+  /* القائمة المنسدلة */
+  .nav-dd {
+    flex: 0 0 auto;
+  }
+
+  .dd-menu {
+    position: fixed;
+    top: 125px;
+    inset-inline-start: 12px;
+    min-width: 155px;
+    z-index: 9999;
+  }
+
+  /* عنوان الصفحة */
+  .n-head {
+    padding: 55px 0 45px;
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .n-head .wrap {
+    padding-inline: 20px;
+  }
+
+  .n-head h1 {
+    font-size: 26px;
+    line-height: 1.5;
+  }
+
+  .n-head p {
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 100%;
+  }
+
+  /* قائمة الأخبار */
+  .n-main {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 14px 15px;
+  }
+
+  .n-month {
+    font-size: 14px;
+    margin: 24px 0 12px;
+    gap: 9px;
+  }
+
+  .n-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .n-img {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .n-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 7px;
+  }
+
+  .n-info {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .n-meta {
+    flex-wrap: wrap;
+    gap: 7px 12px;
+    font-size: 11px;
+  }
+
+  .n-tag {
+    font-size: 10px;
+  }
+
+  .n-item h2 {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .n-item p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .n-body {
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .n-body img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .n-toggle {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+
+  .n-empty {
+    padding: 30px 12px;
+    font-size: 13px;
+  }
+
+  .n-more-wrap {
+    padding: 12px 0 30px;
+  }
+
+  .n-more-btn {
+    padding: 10px 28px;
+    font-size: 13px;
+  }
+
+  /* الفوتر */
+  .site-footer {
+    width: 100%;
+    margin-inline: 0;
+    padding: 25px 14px 12px;
+  }
+
+  .ft-glass {
+    width: 100%;
+    padding: 20px 14px;
+  }
+
+  .ft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 16px;
+  }
+
+  .ft-about {
+    grid-column: 1 / -1;
+  }
+
+  .ft-col {
+    min-width: 0;
+  }
+
+  .ft-brand img {
+    max-width: 45px;
+    height: auto;
+  }
+
+  .ft-col p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .ft-col h4 {
+    font-size: 13px;
+  }
+
+  .ft-col ul a {
+    font-size: 12px;
+  }
+
+  .ft-bottom {
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 10px;
+  }
+}
+
+/* الشاشات الصغيرة جداً */
+@media (max-width: 390px) {
+
+  .n-head {
+    padding: 45px 0 38px;
+  }
+
+  .n-head h1 {
+    font-size: 23px;
+  }
+
+  .n-head p {
+    font-size: 12px;
+  }
+
+  .n-main {
+    padding-inline: 11px;
+  }
+
+  .n-item {
+    padding: 10px;
+  }
+
+  .n-item h2 {
+    font-size: 15px;
+  }
+
+  .ft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-about {
+    grid-column: auto;
+  }
+}

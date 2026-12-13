@@ -568,3 +568,305 @@ header .brand .t {
   background: #e7ede0;
   color: #223228;
 }
+
+
+/* ==========================================
+   تحسين عرض الأرشيف على الهواتف
+   مؤسسة المأوى للدراسات والإعلام
+========================================== */
+
+@media (max-width: 640px) {
+
+  /* الواجهة الرئيسية */
+  .ar-hero {
+    min-height: 190px;
+  }
+
+  .ar-art {
+    width: 100%;
+    opacity: .30;
+  }
+
+  .ar-art img {
+    object-position: center;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 25%);
+    mask-image: linear-gradient(to left, transparent 0, #000 25%);
+  }
+
+  .ar-in {
+    min-height: 190px;
+    padding: 28px 18px;
+  }
+
+  .ar-txt {
+    width: 100%;
+  }
+
+  .ar-hero h1 {
+    font-size: 29px;
+    line-height: 1.4;
+  }
+
+  .ar-hero h2 {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  /* مساحة المحتوى */
+  main.wrap {
+    padding-inline: 14px;
+    padding-bottom: 18px;
+  }
+
+  /* إحصائيات الأرشيف: بطاقتان في كل صف */
+  .ar-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .ar-stat {
+    padding: 15px 8px;
+    border-radius: 10px;
+  }
+
+  .ar-stat b {
+    font-size: 25px;
+  }
+
+  .ar-stat span {
+    font-size: 11px;
+  }
+
+  /* البحث والفلاتر */
+  .ar-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .ar-search {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ar-search input {
+    width: 100%;
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+
+  .ar-sel,
+  .ar-sel select {
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .ar-sel select {
+    padding-inline: 10px 30px;
+  }
+
+  .ar-view {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  /* شريط السنوات */
+  .ar-years {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding: 3px 0 10px;
+    margin-bottom: 18px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ar-years button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding-inline: 13px;
+  }
+
+  /* عنوان مجموعة السنة */
+  .ar-gh {
+    gap: 9px;
+  }
+
+  .ar-gh h2 {
+    font-size: 22px;
+  }
+
+  .ar-gh span {
+    font-size: 11px;
+  }
+
+  /* المنشورات في عرض القائمة */
+  .ar-rows {
+    gap: 9px;
+  }
+
+  .ar-row {
+    gap: 10px;
+    padding: 12px 10px;
+    border-radius: 9px;
+  }
+
+  .ar-date {
+    flex: 0 0 43px;
+    padding-inline-end: 8px;
+  }
+
+  .ar-date b {
+    font-size: 20px;
+  }
+
+  .ar-date span {
+    font-size: 10px;
+  }
+
+  .ar-main h3 {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .ar-main p {
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+
+  .ar-meta {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .ar-tag {
+    font-size: 10px;
+    padding: 2px 9px;
+  }
+
+  /* عرض الشبكة */
+  .is-grid .ar-rows {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .is-grid .ar-thumb img {
+    height: 155px;
+  }
+
+  .is-grid .ar-main {
+    padding: 12px;
+  }
+
+  /* زر عرض المزيد */
+  .ar-more {
+    padding: 8px 0 35px;
+  }
+
+  .ar-more button {
+    width: 100%;
+    max-width: 260px;
+    padding-inline: 15px;
+  }
+
+  /* نافذة قراءة المنشور */
+  .ar-reader-dialog {
+    width: calc(100% - 20px);
+    max-width: none;
+    max-height: 88dvh;
+    border-radius: 13px;
+  }
+
+  .ar-reader-box {
+    padding: 20px 15px;
+  }
+
+  .ar-reader-box h2 {
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .ar-reader-info {
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .ar-reader-cover img {
+    max-height: 220px;
+    object-fit: contain;
+  }
+
+  .ar-reader-body {
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .ar-reader-links {
+    flex-direction: column;
+  }
+
+  .ar-reader-link {
+    text-align: center;
+  }
+
+  /* الفوتر */
+  .site-footer {
+    width: 100%;
+    margin-inline: 0;
+    padding: 32px 12px 15px;
+  }
+
+  .ft-glass {
+    padding: 25px 17px 15px;
+    border-radius: 20px;
+  }
+
+  .ft-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .ft-about {
+    grid-column: auto;
+  }
+
+  .ft-bottom {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+  }
+
+}
+
+/* الهواتف الصغيرة جداً */
+@media (max-width: 380px) {
+
+  .ar-hero h1 {
+    font-size: 25px;
+  }
+
+  .ar-hero h2 {
+    font-size: 12px;
+  }
+
+  .ar-stat b {
+    font-size: 22px;
+  }
+
+  .ar-main h3 {
+    font-size: 13px;
+  }
+
+  .ar-date {
+    flex-basis: 38px;
+  }
+
+}

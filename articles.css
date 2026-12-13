@@ -1095,3 +1095,370 @@ header .brand .t {
   background: #e7ede0;
   color: #223228;
 }
+
+
+/* =========================================
+   تحسين عرض صفحة المقالات على الموبايل
+   مؤسسة المأوى للدراسات والإعلام
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  /* الهيدر */
+  header .bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  header .brand img {
+    height: 43px !important;
+    width: auto;
+  }
+
+  header .brand .t {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  header nav {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: visible;
+    white-space: nowrap;
+    padding: 8px 2px;
+    scrollbar-width: none;
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header nav a {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  header .tools {
+    gap: 9px;
+  }
+
+  header .tools a:nth-child(n+4) {
+    display: none;
+  }
+
+  /* واجهة المقالات */
+  .a-hero {
+    min-height: 300px;
+  }
+
+  .a-art {
+    width: 100%;
+    inset: 0;
+  }
+
+  .a-art img {
+    object-position: center;
+  }
+
+  .a-art::after {
+    background: linear-gradient(
+      to left,
+      var(--section-bg) 0%,
+      rgba(234,233,223,.94) 25%,
+      rgba(234,233,223,.78) 60%,
+      rgba(234,233,223,.48) 100%
+    );
+  }
+
+  .a-in {
+    min-height: 300px;
+    padding: 38px 20px;
+  }
+
+  .a-txt {
+    width: 100%;
+    max-width: 470px;
+  }
+
+  .a-hero h1 {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .a-hero h2 {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  .a-txt {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* محتوى الصفحة */
+  main.wrap {
+    width: 100%;
+    padding-inline: 15px;
+  }
+
+  /* البحث */
+  .a-toolbar {
+    width: 100%;
+    padding: 20px 0;
+    gap: 12px;
+  }
+
+  .a-search {
+    width: 100%;
+    height: 44px !important;
+  }
+
+  .a-search input {
+    height: 44px !important;
+    font-size: 13px;
+  }
+
+  .a-sbtn {
+    height: 44px !important;
+  }
+
+  /* بطاقات المقالات */
+  .a-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding-bottom: 28px;
+  }
+
+  .a-card {
+    min-width: 0;
+    border-radius: 8px;
+  }
+
+  .a-thumb img {
+    height: 115px;
+    object-fit: cover;
+  }
+
+  .a-body {
+    padding: 11px 10px 12px !important;
+    gap: 9px;
+  }
+
+  .a-card h3 {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .a-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 10px;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .a-row .a-ic {
+    width: 13px;
+    height: 13px;
+  }
+
+  .a-more {
+    font-size: 11px;
+  }
+
+  /* المقال المختار */
+  .a-card.a-feat {
+    grid-column: 1 / -1;
+    flex-direction: column-reverse;
+  }
+
+  .a-fimg {
+    width: 100%;
+    height: 175px;
+    padding: 10px 10px 0;
+  }
+
+  .a-fimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .a-fbody {
+    padding: 15px;
+    gap: 9px;
+  }
+
+  .a-feat h3 {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .a-feat p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .a-fbtn {
+    font-size: 12px;
+    padding: 7px 17px;
+  }
+
+  /* من أرشيف المأوى */
+  .a-archive {
+    margin: 0 12px 25px;
+    padding: 17px 12px !important;
+    border-radius: 13px;
+  }
+
+  .a-arc-in {
+    padding: 0 !important;
+  }
+
+  .a-arc-head {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .a-arc-head h2 {
+    font-size: 17px;
+  }
+
+  .a-arcbtn {
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+
+  .a-archive .a-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .a-archive .a-thumb img {
+    height: 105px;
+  }
+
+  .a-archive .a-body {
+    padding: 10px !important;
+  }
+
+  /* نافذة قراءة المقال */
+  .a-reader-dialog {
+    width: calc(100% - 24px);
+    max-width: none;
+    max-height: 88vh;
+    border-radius: 12px;
+  }
+
+  .a-reader-box {
+    padding: 20px 15px 24px;
+  }
+
+  .a-reader-title {
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .a-reader-info {
+    gap: 9px;
+    font-size: 11px;
+  }
+
+  .a-reader-body {
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+
+  /* الفوتر */
+  .site-footer {
+    width: 100%;
+    margin-inline: 0;
+    padding: 35px 12px 18px;
+  }
+
+  .ft-glass {
+    padding: 25px 17px 15px;
+    border-radius: 20px;
+  }
+
+  .ft-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+
+  .ft-about,
+  .ft-cta {
+    grid-column: 1 / -1;
+  }
+
+  .ft-brand img {
+    height: 45px;
+  }
+
+  .ft-col h4 {
+    font-size: 14px;
+  }
+
+  .ft-col li a {
+    font-size: 12px;
+  }
+
+  .ft-bottom {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+  }
+}
+
+/* الشاشات الصغيرة جداً */
+@media (max-width: 390px) {
+
+  .a-grid {
+    gap: 10px;
+  }
+
+  .a-thumb img {
+    height: 100px;
+  }
+
+  .a-card h3 {
+    font-size: 12px;
+  }
+
+  .a-row {
+    font-size: 9px;
+  }
+
+  .a-archive .a-track {
+    grid-template-columns: 1fr;
+  }
+
+  .a-archive .a-thumb img {
+    height: 145px;
+  }
+
+  .a-arc-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .a-hero h1 {
+    font-size: 24px;
+  }
+
+  .a-in {
+    padding-inline: 16px;
+  }
+
+  .ft-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1054,3 +1054,217 @@ header .brand .t {
 .news-nav-btn:active {
   transform: scale(0.94);
 }
+
+
+
+
+/* ==========================================
+   ALMAAWA - MOBILE HEADER & HERO
+   تحسين عرض الهاتف دون تغيير الهوية البصرية
+   ========================================== */
+
+@media (max-width: 600px) {
+
+  /* ===== HEADER ===== */
+
+  header {
+    width: 100%;
+  }
+
+  header .bar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 9px 14px 7px;
+    min-height: auto;
+  }
+
+  header .brand {
+    align-self: flex-start;
+    gap: 9px;
+    margin-bottom: 5px;
+  }
+
+  header .brand img {
+    height: 45px !important;
+    width: auto;
+  }
+
+  header .brand .t {
+    font-size: 13px !important;
+    line-height: 1.4;
+  }
+
+  /* قائمة التنقل */
+
+  header nav {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    gap: 19px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 7px 2px 9px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header nav a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    padding: 5px 0;
+  }
+
+  header .nav-dd {
+    flex: 0 0 auto;
+  }
+
+  header .dd-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    min-width: 150px;
+  }
+
+  /* إخفاء أيقونات التواصل من الهيدر */
+
+  header .tools {
+    display: none;
+  }
+
+  /* ===== HERO ===== */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .hero .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+
+  .hero .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .hero .art::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(242,240,232,.82) 0%,
+      rgba(242,240,232,.72) 48%,
+      rgba(242,240,232,.88) 100%
+    );
+  }
+
+  .hero .in {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 430px;
+    padding: 55px 22px 45px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero .txt {
+    width: 100%;
+    max-width: 100%;
+    text-align: right;
+  }
+
+  .hero .txt h1 {
+    font-size: clamp(27px, 8vw, 34px);
+    line-height: 1.55;
+    font-weight: 800;
+    margin-bottom: 16px;
+    text-align: right;
+  }
+
+  .hero .txt p {
+    font-size: 14px;
+    line-height: 1.9;
+    font-weight: 500;
+    padding: 0;
+    margin-bottom: 22px;
+    text-align: right;
+  }
+
+  /* إلغاء فواصل الأسطر الإجبارية على الهاتف */
+
+  .hero .txt p br {
+    display: none;
+  }
+
+  /* الأزرار */
+
+  .hero .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .hero .btn {
+    padding: 10px 19px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* فيديو الغبار */
+
+  .hero .dust-video {
+    width: 100%;
+    height: 55%;
+    bottom: -15px;
+    opacity: .28;
+  }
+
+}
+
+/* الهواتف الصغيرة جداً */
+
+@media (max-width: 380px) {
+
+  header .bar {
+    padding-inline: 11px;
+  }
+
+  header nav {
+    gap: 15px;
+  }
+
+  .hero .in {
+    min-height: 400px;
+    padding: 42px 17px;
+  }
+
+  .hero .txt h1 {
+    font-size: 27px;
+  }
+
+  .hero .txt p {
+    font-size: 13px;
+  }
+
+  .hero .btn {
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
+}
