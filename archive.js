@@ -21,7 +21,8 @@ const ARCHIVE_TYPES = {
   dialogue: 'حوار وفعالية',
   event: 'فعالية',
   translation: 'ترجمة',
-  announcement: 'إعلان'
+  announcement: 'إعلان',
+  news: 'خبر'
 };
 
 const ARCHIVE_MONTHS = [
@@ -89,7 +90,7 @@ const ARCHIVE_MONTHS = [
       '>': '&gt;',
       '"': '&quot;',
       "'": '&#39;'
-    })[char]);
+    }[char]));
   }
 
   function normalizeText(value) {
@@ -123,14 +124,14 @@ const ARCHIVE_MONTHS = [
     const metaStatus = post && post.meta && post.meta.status
       ? String(post.meta.status).trim().toLowerCase()
       : '';
-    if (metaStatus === 'approved' || metaStatus === 'publish' || metaStatus === 'published') {
+    if (['approved', 'publish', 'published', 'active', 'live'].includes(metaStatus)) {
       return 'published';
     }
     if (metaStatus) return metaStatus;
 
     if (post && post.status) {
       const colStatus = String(post.status).trim().toLowerCase();
-      if (colStatus === 'approved' || colStatus === 'publish' || colStatus === 'published') {
+      if (['approved', 'publish', 'published', 'active', 'live'].includes(colStatus)) {
         return 'published';
       }
       return colStatus;
@@ -213,7 +214,10 @@ const ARCHIVE_MONTHS = [
     }
 
     return (data || [])
-      .filter(post => getPostStatus(post) === 'published')
+      .filter(post => {
+        const st = getPostStatus(post);
+        return !['archived', 'deleted', 'trash'].includes(st);
+      })
       .map(post => {
         const meta = post.meta || {};
         const rawBody = meta.content || post.content || '';
@@ -339,7 +343,7 @@ const ARCHIVE_MONTHS = [
     });
   }
 
-function renderStats() {
+  function renderStats() {
     const types = new Set(DATA.map(item => item.type));
 
     const maxYear = DATA
@@ -781,17 +785,3 @@ function renderStats() {
 
   loadData();
 })();
-
-function isLinkedToDossier(post) {
-  const m = (post && post.meta) || {};
-  const linkedId = String(m.dossier_id || (post && post.dossier_id) || "").trim();
-  const linkedTitle = String(
-    m.dossier_title || m.dossier || (post && post.dossier_title) || (post && post.dossier) || ""
-  ).trim();
-  return Boolean(linkedId || linkedTitle);
-}
-
-// عند فلترة المقالات المنشورة في صفحة المقالات:
-const standaloneArticles = (posts || []).filter(function (post) {
-  return post.type === "article" && !isLinkedToDossier(post);
-});
