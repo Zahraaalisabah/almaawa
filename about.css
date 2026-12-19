@@ -246,172 +246,7 @@ textarea {
   line-height: 1.8;
 }
 
-/* ==========================================================
-   ===== ساهم معنا + نموذج تقديم مادة =====
-   ========================================================== */
 
-.b-contrib {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: stretch;
-  margin-bottom: 34px;
-}
-
-.b-form-card,
-.b-join {
-  border-radius: 8px;
-  box-shadow: 0 3px 12px rgba(30,31,28,.1);
-  border: 1px solid var(--beige, #D8D2C3);
-}
-
-/* ===== نموذج تقديم مادة ===== */
-
-.b-form-card {
-  background: var(--section-bg);
-  padding: 18px 22px 22px;
-}
-
-.b-form-card h2 {
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--black);
-  margin-bottom: 14px;
-}
-
-.b-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 16px;
-}
-
-.b-wide {
-  grid-column: 1 / -1;
-}
-
-.b-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--card);
-  border: 1px solid var(--beige, #D8D2C3);
-  border-radius: 8px;
-  padding: 0 14px;
-  height: 42px;
-  box-shadow: inset 0 1px 2px rgba(30,31,28,.05);
-  transition: .3s;
-}
-
-.b-field:focus-within {
-  border-color: var(--olive);
-  box-shadow: 0 0 0 2px rgba(126,138,106,.3);
-}
-
-.b-field .b-ic {
-  color: var(--brown);
-}
-
-.b-field input,
-.b-field textarea {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  font-size: 13px;
-  color: var(--ink);
-  outline: none;
-}
-
-.b-field input::placeholder,
-.b-field textarea::placeholder {
-  color: var(--dark);
-  opacity: .85;
-}
-
-.b-area {
-  height: auto;
-  align-items: flex-start;
-  padding: 12px 14px;
-}
-
-.b-area textarea {
-  resize: vertical;
-  min-height: 62px;
-}
-
-.b-field.err {
-  border-color: #a33;
-}
-
-.b-upload {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: 46px;
-  border: 1.5px dashed var(--earth);
-  border-radius: 8px;
-  background: transparent;
-  font-size: 13px;
-  color: var(--black);
-  cursor: pointer;
-  transition: .3s;
-}
-
-.b-upload:hover {
-  background: var(--soft-bg);
-}
-
-.b-upload input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.b-upload:focus-within {
-  outline: 2px solid var(--olive);
-}
-
-.b-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.b-submit {
-  height: 42px;
-  padding: 0 34px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--dark-green);
-  color: var(--bg);
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.b-submit:hover {
-  background: var(--olive);
-}
-
-.b-submit:disabled {
-  opacity: .6;
-  cursor: default;
-}
-
-.b-note {
-  font-size: 12px;
-  color: var(--dark);
-}
-
-.b-note.ok {
-  color: var(--dark-green);
-  font-weight: 700;
-}
 
 /* ==========================================================
    ===== كارت ساهم معنا =====
@@ -819,73 +654,117 @@ header.scrolled .tools a {
   margin-top: 3px;
 }
 
-/* أعضاء الهيئة الاستشارية */
+/* ===== تنسيق متوازن وبارز لقسم الهيئة الاستشارية ===== */
+
+.b-pillar.board-full {
+  grid-column: span 12;
+  padding: 26px 26px 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(139, 111, 78, 0.45);
+  background: var(--card, #fdfcf9);
+  box-shadow: 0 8px 24px rgba(30, 31, 28, 0.07);
+}
+
+.b-pillar.board-full .b-ph h3 {
+  font-size: 22px;
+}
+
+.b-pillar.board-full .b-pk {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
 
 .b-board {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 10px;
   padding: 0;
 }
 
 .b-board li {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+}
+
+.b-member-btn {
+  width: 100%;
+  height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  background: var(--soft-bg);
+  text-align: center;
+  gap: 9px;
+  padding: 15px 12px;
+  background: var(--soft-bg, #ece6da);
   border: 1px solid var(--beige, #D8D2C3);
   border-radius: 10px;
-  transition: .3s;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.b-board li:hover {
-  border-color: var(--olive);
+.b-member-btn:hover,
+.b-member-btn:focus-visible {
   transform: translateY(-2px);
+  background: #fdfcf9;
+  border-color: var(--olive, #7e8a6a);
+  box-shadow: 0 6px 16px rgba(30, 31, 28, 0.09);
+  outline: none;
 }
 
-.b-avatar-img,
-.b-avatar-fallback {
+.b-board .b-avatar-img,
+.b-board .b-avatar-fallback {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
+  border: 2px solid var(--earth, #b1a68c);
 }
 
-.b-avatar-img {
+.b-board .b-avatar-img {
   object-fit: cover;
   object-position: top center;
-  border: 1.5px solid var(--earth);
 }
 
-.b-avatar-fallback {
+.b-board .b-avatar-fallback {
   background: var(--dark-green);
   color: var(--bg);
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 800;
 }
 
-.b-binfo {
-  min-width: 0;
-}
-
-.b-binfo h4 {
-  font-size: 14px;
+.b-board .b-binfo h4 {
+  font-size: 13.5px;
   font-weight: 800;
   color: var(--black);
   line-height: 1.4;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
-.b-binfo span {
-  display: block;
-  font-size: 12px;
-  color: var(--dark);
-  line-height: 1.5;
+.b-board .b-binfo .b-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dark-green);
+  background: rgba(231, 237, 224, 0.85);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.b-board .b-binfo .b-country::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brown);
 }
 
 /* تجاوب بطاقات الرؤية */

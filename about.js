@@ -10,26 +10,6 @@
   tabs.forEach(function(t){var el=document.getElementById(t.dataset.id);if(el)io.observe(el);});
 })();
 
-// ===== نموذج تقديم مادة (واجهة فقط – اربطه بالخادم/البريد لاحقاً) =====
-(function(){
-  var form=document.getElementById('submitForm'),file=document.getElementById('file'),
-      fname=document.getElementById('fileName'),note=document.getElementById('note'),
-      def=fname.textContent;
-  file.addEventListener('change',function(){fname.textContent=file.files[0]?file.files[0].name:def;});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var ok=true;
-    [].slice.call(form.querySelectorAll('[required]')).forEach(function(f){
-      var bad=!f.value.trim()||(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
-      f.closest('.b-field').classList.toggle('err',bad);if(bad)ok=false;
-    });
-    if(!ok){note.className='b-note';note.textContent='يرجى تعبئة الحقول المطلوبة (*).';return;}
-    // TODO: أرسل البيانات (FormData) إلى الخادم ليصل الطلب إلى فريق التحرير
-    note.className='b-note ok';note.textContent='تم استلام طلبك، وسيراجعه فريق التحرير.';
-    form.querySelector('.b-submit').disabled=true;
-  });
-})();
-
 
 /* ===== تفعيل التأثير الزجاجي للهيدر ===== */
 (function () {
@@ -227,10 +207,9 @@ const membersCV = [
 })();
 
 (() => {
-  const targets = document.querySelectorAll(
-    ".b-who, .b-pillar, .b-goals li, .b-board li, .b-form-card, .b-join"
+ const targets = document.querySelectorAll(
+    ".b-who, .b-pillar, .b-goals li, .b-board li"
   );
-
   if (!targets.length) return;
 
   // في حال كان المستخدم يفضل تقليل الحركة، نظهر كل شيء مباشرة
