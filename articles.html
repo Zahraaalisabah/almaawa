@@ -272,5 +272,28 @@
 </footer>
 
 <script src="articles.js"></script>
+
+  <!-- نافذة قراءة المقال كاملاً -->
+<dialog id="articleReaderDialog" class="article-reader-dialog">
+  <div class="reader-container">
+
+    <button id="closeArticleReader" class="reader-close" type="button">
+      ✕
+    </button>
+
+    <div id="readerCoverWrap" class="reader-cover"></div>
+
+    <div class="reader-content">
+      <h2 id="readerTitle"></h2>
+
+      <div id="readerInfo" class="reader-info"></div>
+
+      <div id="readerMetaTop"></div>
+
+      <div id="readerBody" class="reader-body"></div>
+    </div>
+
+  </div>
+</dialog>
 </body>
 </html>
