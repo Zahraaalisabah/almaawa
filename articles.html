@@ -273,27 +273,32 @@
 
 <script src="articles.js"></script>
 
-  <!-- نافذة قراءة المقال كاملاً -->
-<dialog id="articleReaderDialog" class="article-reader-dialog">
-  <div class="reader-container">
+ 
+<!-- نافذة قراءة المقال كاملاً -->
+<dialog id="articleReaderDialog" class="a-reader-dialog">
+  <div class="a-reader-box">
 
-    <button id="closeArticleReader" class="reader-close" type="button">
+    <button id="closeArticleReader"
+            class="a-reader-close"
+            type="button"
+            aria-label="إغلاق المقال">
       ✕
     </button>
 
-    <div id="readerCoverWrap" class="reader-cover"></div>
+    <div id="readerCoverWrap" class="a-reader-cover"></div>
 
-    <div class="reader-content">
-      <h2 id="readerTitle"></h2>
-
-      <div id="readerInfo" class="reader-info"></div>
-
-      <div id="readerMetaTop"></div>
-
-      <div id="readerBody" class="reader-body"></div>
+    <div class="a-reader-top">
+      <h2 id="readerTitle" class="a-reader-title"></h2>
     </div>
+
+    <div id="readerInfo" class="a-reader-info"></div>
+
+    <div id="readerMetaTop"></div>
+
+    <div id="readerBody" class="a-reader-body"></div>
 
   </div>
 </dialog>
+
 </body>
 </html>
